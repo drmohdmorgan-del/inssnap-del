@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/embed-schema.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/embed-schema.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "pretest": "node scripts/embed-schema.mjs",
     "test": "vitest run"
   },
   "dependencies": {
