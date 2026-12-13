@@ -1,14 +1,14 @@
 /**
- * TASK-011 — public how-it-works page (workflow deep-dive).
+ * Public how-it-works page — the workflow, once (website standard
+ * 2026-12-13: short page, no repeated sections).
  * Static server component: no auth, no database, no session state.
  */
 
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/marketing/SiteHeader";
 import { BrandMark } from "../../components/brand/BrandMark";
-import { SectionDivider } from "../../components/marketing/SectionDivider";
 import { SiteFooter } from "../../components/marketing/SiteFooter";
-import { Card, CtaBand, NavyBand, SectionHeading } from "../../components/marketing/marketing-ui";
+import { CtaBand, NavyBand, SectionHeading } from "../../components/marketing/marketing-ui";
 import { WORKFLOW_STEPS } from "../../components/marketing/marketing-content";
 
 export const metadata: Metadata = {
@@ -16,6 +16,17 @@ export const metadata: Metadata = {
   description:
     "The INSSNAPP end-to-end workflow: from management sign up to lease — Management sync, Resident Available NOW, prospect request, resident accept, broker gate, confirmation, showing, completion, Apply / Watch / Decline.",
 };
+
+const ENGINE_STATES = [
+  "AVAILABLE",
+  "REQUESTED",
+  "RESIDENT_ACCEPTED",
+  "BROKER_GATE",
+  "CONFIRMED",
+  "IN_PROGRESS",
+  "COMPLETED",
+  "OUTCOME",
+] as const;
 
 export default function HowItWorksPage() {
   return (
@@ -31,13 +42,13 @@ export default function HowItWorksPage() {
               dark
               eyebrow="How it works"
               title="From management sign up to lease"
-              intro="The end-to-end workflow: management owns the platform, the leads, and the prospects. Each step hands off cleanly to the next — and the Showing Engine guards every transition."
+              intro="Management owns the platform, the leads, and the prospects. Each step hands off cleanly to the next — and the Showing Engine guards every transition."
             />
           </div>
         </NavyBand>
 
         <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
-          <ol className="mt-2 space-y-4">
+          <ol className="space-y-4">
             {WORKFLOW_STEPS.map((step, i) => (
               <li
                 key={step.title}
@@ -53,59 +64,22 @@ export default function HowItWorksPage() {
               </li>
             ))}
           </ol>
-        </section>
 
-        <SectionDivider />
-
-        <NavyBand>
-          <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
-            <SectionHeading
-              dark
-              eyebrow="Engine states"
-              title="One authoritative state machine"
-              intro="The Showing Engine moves each workflow through these states — portals and mobile apps request transitions, the engine approves them."
-            />
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-              {[
-                "AVAILABLE",
-                "REQUESTED",
-                "RESIDENT_ACCEPTED",
-                "BROKER_GATE",
-                "CONFIRMED",
-                "IN_PROGRESS",
-                "COMPLETED",
-                "OUTCOME",
-              ].map((state) => (
-                <span
-                  key={state}
-                  className="rounded-full border border-brand-violet-light/30 bg-brand-violet/20 px-3 py-1.5 font-mono text-xs font-semibold text-brand-violet-light"
-                >
-                  {state}
-                </span>
-              ))}
-            </div>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              <Card title="Eligibility is enforced up front">
-                A prospect can't request a unit unless it's eligible and the
-                resident's availability is active. Invalid requests are
-                rejected before they start.
-              </Card>
-              <Card title="Locks prevent conflicts">
-                Confirmation creates a unit lock so no two active showings can
-                claim the same unit; completion releases it.
-              </Card>
-              <Card title="Retries are safe">
-                Caller idempotency keys make repeated or concurrent requests
-                replay safely instead of double-booking.
-              </Card>
-              <Card title="Everything is audited">
-                Each material transition records actor, organization, timestamp,
-                and the state change — a complete trail for operations and
-                review.
-              </Card>
-            </div>
+          <p className="mt-10 text-center text-sm text-brand-navy-light">
+            One authoritative state machine — portals and mobile apps request
+            transitions, the engine approves them:
+          </p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {ENGINE_STATES.map((state) => (
+              <span
+                key={state}
+                className="rounded-full bg-brand-violet/10 px-3 py-1.5 font-mono text-xs font-semibold text-brand-violet"
+              >
+                {state}
+              </span>
+            ))}
           </div>
-        </NavyBand>
+        </section>
 
         <CtaBand
           title="Follow the full workflow live"

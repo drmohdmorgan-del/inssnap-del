@@ -148,7 +148,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
   {
     title: "Showing Engine coordination",
     detail:
-      "The authoritative state machine behind every showing: AVAILABLE → REQUESTED → RESIDENT_ACCEPTED → BROKER_GATE → CONFIRMED → IN_PROGRESS → COMPLETED → OUTCOME.",
+      "The authoritative state machine behind every showing — eligibility enforced up front, every transition guarded.",
     bullets: [
       "Unit-level locking prevents double-booking",
       "Idempotent transitions — safe retries",

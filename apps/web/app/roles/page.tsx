@@ -1,12 +1,12 @@
 /**
- * TASK-011 — public roles page (role experiences).
+ * Public roles page — the five role experiences, once (website standard
+ * 2026-12-13: short page, no repeated sections).
  * Static server component: no auth, no database, no session state.
  */
 
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/marketing/SiteHeader";
 import { BrandMark } from "../../components/brand/BrandMark";
-import { SectionDivider } from "../../components/marketing/SectionDivider";
 import { SiteFooter } from "../../components/marketing/SiteFooter";
 import { Card, CheckList, CtaBand, NavyBand, SectionHeading } from "../../components/marketing/marketing-ui";
 import { MOBILE_NOTE, ROLE_CARDS } from "../../components/marketing/marketing-content";
@@ -37,7 +37,7 @@ export default function RolesPage() {
         </NavyBand>
 
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <div className="mt-2 grid gap-5 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             {ROLE_CARDS.map((role) => (
               <Card key={role.role} title={role.role}>
                 <p className="mb-1">
@@ -50,25 +50,10 @@ export default function RolesPage() {
               </Card>
             ))}
           </div>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-brand-navy-light">
+            {MOBILE_NOTE}
+          </p>
         </section>
-
-        <SectionDivider />
-
-        <NavyBand>
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-            <SectionHeading
-              dark
-              eyebrow="Mobile"
-              title="Role-based mobile, one codebase"
-              intro={MOBILE_NOTE}
-            />
-            <div className="mx-auto mt-8 grid max-w-4xl gap-5 sm:grid-cols-3">
-              <Card title="Resident">iOS & Android — availability first.</Card>
-              <Card title="Prospect">iOS & Android — discovery first.</Card>
-              <Card title="Broker">iOS & Android — assignments first.</Card>
-            </div>
-          </div>
-        </NavyBand>
 
         <CtaBand
           title="Which role fits you?"

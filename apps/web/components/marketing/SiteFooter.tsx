@@ -14,19 +14,17 @@ export function SiteFooter() {
         <BrandMark className="absolute -bottom-20 right-8 h-64 w-64 opacity-[0.05]" />
       </div>
       <div className="relative">
-      {/* Brand lockup */}
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 pb-2 pt-8 sm:px-6">
-        <BrandMark className="h-10 w-10" />
-        <span className="flex flex-col leading-none">
-          <span className="text-lg font-bold tracking-tight text-white">INSSNAPP</span>
-          <span className="text-xs font-semibold tracking-widest text-brand-violet-light">
-            THE MISSING TILE™
-          </span>
-        </span>
-      </div>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:grid-cols-3 sm:px-6">
         <div>
-          <p className="text-lg font-bold tracking-tight text-white">INSSNAPP</p>
+          <div className="flex items-center gap-3">
+            <BrandMark className="h-10 w-10" />
+            <span className="flex flex-col leading-none">
+              <span className="text-lg font-bold tracking-tight text-white">INSSNAPP</span>
+              <span className="text-xs font-semibold tracking-widest text-brand-violet-light">
+                THE MISSING TILE™
+              </span>
+            </span>
+          </div>
           <p className="mt-2 text-sm text-white/60">
             Resident-Powered Leasing Infrastructure — The Missing Tile™ in
             real-time occupied-unit showing coordination.

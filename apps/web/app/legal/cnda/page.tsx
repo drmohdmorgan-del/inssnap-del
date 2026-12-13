@@ -4,8 +4,8 @@
  * signed at iecincglobal.com/cnda.html. This route redirects there with
  * the INSNAPP origin recorded; the recorded universal signing satisfies
  * the NDA-first gate for INSNAPP Demo Portal access exactly as the old
- * on-page signing did. (The previous on-page instrument + SigningPanel
- * remain in git history; SigningPanel.tsx is intentionally unused now.)
+ * on-page signing did. (The previous on-page instrument remains in git
+ * history only — no local signing panel exists anymore.)
  */
 
 import { redirect } from "next/navigation";

@@ -23,7 +23,7 @@ export default function ContactPage() {
       <SiteHeader />
       <main>
         <NavyBand>
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
             <div className="mb-6 flex justify-center">
               <BrandMark className="h-16 w-16" />
             </div>
@@ -52,13 +52,6 @@ export default function ContactPage() {
                     info@inssnapp.com
                   </a>
                   .
-                </p>
-              </Card>
-              <Card title="Running a pilot">
-                <p>
-                  Tell us about your portfolio — unit count, markets, and your
-                  current showing workflow. We will map out what a controlled
-                  pilot looks like for your team.
                 </p>
               </Card>
               <Card title="What happens next">

@@ -27,7 +27,10 @@ function inlineScripts(file) {
   const blocks = [];
   const re = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;
   let m;
-  while ((m = re.exec(html))) blocks.push(m[1]);
+  // Skip the credentials eye-toggle block: pure DOM decoration with no
+  // core logic, unguarded by design in the browser. Core blocks guard
+  // their DOM init with `typeof document !== "undefined"`.
+  while ((m = re.exec(html))) if (!m[1].includes("pw-eye")) blocks.push(m[1]);
   return blocks;
 }
 function makeLS() {
@@ -101,9 +104,12 @@ const TOKEN = "e8b021ff67aba7b029fffcb91e363c5b613dbf6e58c7274a";
 
   /* ============ ACTIVATION (same localStorage) ============ */
   const actx = pageContext(ls, fetchStub);
+  // Synthetic invited entry for TOKEN: the suite must not depend on the
+  // live provisioning seed (tokens rotate; seed is never changed here).
   vm.runInContext(`DEMO_PROVISIONED_ACCOUNTS.push(
     { email: "paused@x.example", name: "Paused Test", token: "tok-paused", status: "paused", issuedAt: "2026-11-05T00:00:00-05:00" },
-    { email: "revoked@x.example", name: "Revoked Test", token: "tok-revoked", status: "revoked", issuedAt: "2026-11-05T00:00:00-05:00" }
+    { email: "revoked@x.example", name: "Revoked Test", token: "tok-revoked", status: "revoked", issuedAt: "2026-11-05T00:00:00-05:00" },
+    { email: "drmohdmorgan@gmail.com", name: "DrMorgan (synthetic)", token: "${TOKEN}", status: "invited", issuedAt: "2026-11-05T00:00:00-05:00" }
   );`, actx);
   for (const b of inlineScripts(DEMO + "/activate/index.html")) vm.runInContext(b, actx);
   const A = actx.module.exports;
