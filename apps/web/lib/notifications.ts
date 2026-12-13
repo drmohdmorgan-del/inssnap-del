@@ -146,6 +146,22 @@ export async function notifyShowingReminder(showing: Showing): Promise<void> {
  * also returned in the signup response outside production so the pilot can
  * complete verification without an email provider. Never throws.
  */
+export async function notifyPasswordResetCode(
+  organizationId: string,
+  email: string,
+  code: string,
+): Promise<void> {
+  await notifySafely({
+    event: "auth.verification_code",
+    organizationId,
+    at: new Date().toISOString(),
+    actorRole: "system",
+    recipients: [{ email }],
+    summary: `Your INSSNAPP password reset code is ${code}. It expires in 15 minutes. If you did not ask to reset your password, ignore this message.`,
+    meta: { code, purpose: "password_reset" },
+  });
+}
+
 export async function notifyVerificationCode(
   organizationId: string,
   email: string,

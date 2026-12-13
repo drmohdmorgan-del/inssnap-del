@@ -4,8 +4,9 @@ import { fetchSession } from "../../lib/session";
 import { BrandMark } from "../../components/brand/BrandMark";
 import { TestModeBar } from "../../components/TestModeBar";
 import PasswordInput from "../../components/PasswordInput";
+import { loginWithPasskey, passkeySupported } from "../../lib/passkey-client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 const ROLE_HOME: Record<string, string> = {
@@ -33,6 +34,8 @@ export default function LoginForm() {
   // MFA step: set when the server answers 202 with a challenge id.
   const [challengeId, setChallengeId] = useState<string | null>(null);
   const [code, setCode] = useState("");
+  const [hasPasskey, setHasPasskey] = useState(false);
+  useEffect(() => setHasPasskey(passkeySupported()), []);
 
   async function routeAfterLogin() {
     const next = safeNext(searchParams.get("next"));
@@ -87,6 +90,19 @@ export default function LoginForm() {
       return;
     }
     await routeAfterLogin();
+  }
+
+  async function handlePasskey() {
+    setError(null);
+    setLoading(true);
+    try {
+      await loginWithPasskey(email || undefined);
+      await routeAfterLogin();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Passkey sign-in failed. Use your password instead.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -206,9 +222,27 @@ export default function LoginForm() {
             >
               {loading ? "Signing in…" : "Sign in"}
             </button>
+            {hasPasskey && (
+              <button
+                type="button"
+                onClick={handlePasskey}
+                disabled={loading}
+                className="w-full rounded-lg border border-brand-navy-light/25 px-4 py-2.5 text-sm font-semibold text-brand-navy transition hover:border-brand-violet disabled:opacity-50"
+              >
+                Sign in with a passkey
+              </button>
+            )}
             <p className="text-center text-xs text-brand-navy-light/60">
-              Forgot your password? Online password reset is not available yet —
-              contact IEC at info@iecincglobal.com for account recovery.
+              <a href="/forgot-password" className="font-medium text-brand-violet hover:underline">
+                Forgot your password?
+              </a>
+            </p>
+            <p className="text-center text-xs text-brand-navy-light/60">
+              Signed in already?{" "}
+              <a href="/account/security" className="font-medium text-brand-violet hover:underline">
+                Add a passkey
+              </a>{" "}
+              for Face / fingerprint sign-in.
             </p>
           </form>
         )}

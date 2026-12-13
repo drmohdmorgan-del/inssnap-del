@@ -5,7 +5,7 @@
  */
 
 import React, { useState } from "react";
-import { Text, View } from "react-native";
+import { Linking, Pressable, Text, View } from "react-native";
 import type { InssnappClient } from "../api/client";
 import { ApiError } from "../api/client";
 import type { SessionUser } from "../api/types";
@@ -115,6 +115,14 @@ export function LoginScreen({
             <Text style={{ color: theme.ink, fontWeight: "600", marginBottom: 8 }}>{error}</Text>
           ) : null}
           <Button label={busy ? "Signing in…" : "Sign in"} onPress={() => submit()} disabled={busy} />
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Forgot your password?"
+            onPress={() => Linking.openURL("https://www.inssnapp.com/forgot-password")}
+            style={{ alignItems: "center", paddingVertical: 10 }}
+          >
+            <Text style={{ color: theme.brandViolet, fontWeight: "600" }}>Forgot your password?</Text>
+          </Pressable>
         </Card>
         {__DEV__ ? (
           <Card>

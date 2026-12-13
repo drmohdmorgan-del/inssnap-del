@@ -7,7 +7,7 @@
  *   violet light #9D4EDD · white
  */
 
-import React from "react";
+import React, { useState } from "react";
 import {
   ActivityIndicator,
   Image,
@@ -162,19 +162,39 @@ export function TextField({
   autoCapitalize?: "none" | "sentences";
   maxLength?: number;
 }) {
+  // IEC Credentials Standard 2026-12-13: eye show/hide on every password
+  // field. No icon font/SVG dependency in this app, so the toggle is an
+  // accessible Show/Hide text control (never an emoji).
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <View style={styles.field}>
       <Text style={styles.fieldLabel}>{label}</Text>
-      <TextInput
-        style={styles.input}
-        value={value}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        secureTextEntry={secureTextEntry}
-        keyboardType={keyboardType}
-        autoCapitalize={autoCapitalize}
-        maxLength={maxLength}
-      />
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <TextInput
+          style={[styles.input, { flex: 1 }]}
+          value={value}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          secureTextEntry={secureTextEntry && !showPassword}
+          keyboardType={keyboardType}
+          autoCapitalize={autoCapitalize}
+          maxLength={maxLength}
+          accessibilityLabel={label}
+        />
+        {secureTextEntry ? (
+          <Pressable
+            onPress={() => setShowPassword((v) => !v)}
+            accessibilityRole="button"
+            accessibilityLabel={showPassword ? "Hide password" : "Show password"}
+            accessibilityState={{ selected: showPassword }}
+            style={{ paddingHorizontal: 10, paddingVertical: 10 }}
+          >
+            <Text style={{ color: theme.brandViolet, fontWeight: "700" }}>
+              {showPassword ? "Hide" : "Show"}
+            </Text>
+          </Pressable>
+        ) : null}
+      </View>
     </View>
   );
 }

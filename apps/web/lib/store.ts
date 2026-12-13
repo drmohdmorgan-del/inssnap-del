@@ -87,7 +87,7 @@ export interface VerificationCode {
   email: string;
   /** 6-digit numeric code. */
   code: string;
-  purpose: "signup";
+  purpose: "signup" | "password_reset";
   createdAt: string;
   expiresAt: string;
   usedAt: string | null;
@@ -698,11 +698,11 @@ export const store = {
   // ---- Email verification codes (Phase 2/3) ---------------------------------
   verificationCodes: {
     /** Issues a fresh 6-digit code (15-min TTL); invalidates older unused codes for the email. */
-    issue(organizationId: string, email: string): VerificationCode {
+    issue(organizationId: string, email: string, purpose: "signup" | "password_reset" = "signup"): VerificationCode {
       const target = email.trim().toLowerCase();
       const now = new Date();
       for (const vc of db.verificationCodes) {
-        if (vc.organizationId === organizationId && vc.email === target && !vc.usedAt) {
+        if (vc.organizationId === organizationId && vc.email === target && vc.purpose === purpose && !vc.usedAt) {
           vc.usedAt = now.toISOString(); // superseded
         }
       }
@@ -711,7 +711,7 @@ export const store = {
         organizationId,
         email: target,
         code: String(Math.floor(100000 + Math.random() * 900000)),
-        purpose: "signup",
+        purpose,
         createdAt: now.toISOString(),
         expiresAt: new Date(now.getTime() + 15 * 60_000).toISOString(),
         usedAt: null,
@@ -720,16 +720,24 @@ export const store = {
       db.verificationCodes.push(vc);
       return vc;
     },
+    /** Internal/test peek at the latest unused code. Never exposed over HTTP. */
+    latest(organizationId: string, email: string, purpose: "signup" | "password_reset" = "signup"): VerificationCode | null {
+      const target = email.trim().toLowerCase();
+      return [...db.verificationCodes].reverse().find(
+        (v) => v.organizationId === organizationId && v.email === target && v.purpose === purpose && !v.usedAt,
+      ) ?? null;
+    },
     /** Validates a code; consumes it on success. Returns the record or an error key. */
     consume(
       organizationId: string,
       email: string,
       code: string,
+      purpose: "signup" | "password_reset" = "signup",
     ): { ok: true; record: VerificationCode } | { ok: false; error: "not_found" | "expired" | "locked" } {
       const target = email.trim().toLowerCase();
       const vc = [...db.verificationCodes]
         .reverse()
-        .find((v) => v.organizationId === organizationId && v.email === target && !v.usedAt);
+        .find((v) => v.organizationId === organizationId && v.email === target && v.purpose === purpose && !v.usedAt);
       if (!vc || vc.code !== code.trim()) {
         if (vc) {
           vc.attempts += 1;
@@ -1183,6 +1191,12 @@ export const store = {
       const u = db.users.find((x) => x.id === userId);
       if (!u) return null;
       u.emailVerified = true;
+      return u;
+    },
+    setPasswordHash(userId: string, passwordHash: string): User | null {
+      const u = db.users.find((x) => x.id === userId);
+      if (!u) return null;
+      u.passwordHash = passwordHash;
       return u;
     },
   },

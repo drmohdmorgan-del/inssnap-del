@@ -496,3 +496,16 @@ CREATE TABLE IF NOT EXISTS nda_signing_records (
 );
 CREATE INDEX IF NOT EXISTS nda_signing_records_email_idx ON nda_signing_records (email);
 CREATE INDEX IF NOT EXISTS nda_signing_records_signed_at_idx ON nda_signing_records (signed_at DESC);
+
+-- Passkey (WebAuthn) credentials — IEC Credentials Standard 2026-12-13.
+CREATE TABLE IF NOT EXISTS passkey_credentials (
+  id TEXT PRIMARY KEY,               -- base64url credential id
+  user_id TEXT NOT NULL,
+  organization_id TEXT NOT NULL,
+  public_key_jwk JSONB NOT NULL,
+  alg INTEGER NOT NULL,
+  sign_count BIGINT NOT NULL DEFAULT 0,
+  transports TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS passkey_credentials_user_idx ON passkey_credentials (user_id);

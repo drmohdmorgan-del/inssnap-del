@@ -184,6 +184,16 @@ export class PostgresStore implements AuthStore {
     return res.rows[0] ? PostgresStore.mapUser(res.rows[0]) : null;
   }
 
+  async setPasswordHash(userId: string, passwordHash: string): Promise<UserRecord | null> {
+    const pool = await this.pool_();
+    const res = await pool.query(
+      `UPDATE users SET password_hash = $2, updated_at = now() WHERE id = $1
+       RETURNING ${PostgresStore.userColumns()}`,
+      [userId, passwordHash],
+    );
+    return res.rows[0] ? PostgresStore.mapUser(res.rows[0]) : null;
+  }
+
   async createSession(input: CreateSessionInput): Promise<SessionRecord> {
     const pool = await this.pool_();
     const res = await pool.query(

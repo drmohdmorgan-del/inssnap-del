@@ -85,6 +85,8 @@ export interface AuthStore {
   setMfa(userId: string, opts: { enabled: boolean; secret?: string | null }): Promise<UserRecord | null>;
   /** Marks the user's email as verified (Phase 2/3 signup flow). */
   setEmailVerified(userId: string): Promise<UserRecord | null>;
+  /** Replaces the password hash (forgot-password reset, 2026-12-13). */
+  setPasswordHash(userId: string, passwordHash: string): Promise<UserRecord | null>;
 
   createSession(input: CreateSessionInput): Promise<SessionRecord>;
   getSessionByTokenHash(tokenHash: string): Promise<SessionRecord | null>;

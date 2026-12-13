@@ -1502,21 +1502,21 @@ export const db = {
 
   // ---- Email verification codes (Phase 2/3; free, no SMS) -------------------
   verificationCodes: {
-    async issue(organizationId: string, email: string): Promise<VerificationCodeRow> {
-      if (!usingPostgres) return mem.verificationCodes.issue(organizationId, email);
+    async issue(organizationId: string, email: string, purpose: "signup" | "password_reset" = "signup"): Promise<VerificationCodeRow> {
+      if (!usingPostgres) return mem.verificationCodes.issue(organizationId, email, purpose);
       const pool = await getPool();
       const target = email.trim().toLowerCase();
       await pool.query(
         `UPDATE verification_codes SET used_at = now()
-         WHERE organization_id = $1 AND email = $2 AND used_at IS NULL`,
-        [organizationId, target],
+         WHERE organization_id = $1 AND email = $2 AND purpose = $3 AND used_at IS NULL`,
+        [organizationId, target, purpose],
       );
       const code = String(Math.floor(100000 + Math.random() * 900000));
       const res = await pool.query(
         `INSERT INTO verification_codes (organization_id, email, code, purpose, expires_at)
-         VALUES ($1, $2, $3, 'signup', now() + make_interval(mins => 15))
+         VALUES ($1, $2, $3, $4, now() + make_interval(mins => 15))
          RETURNING ${verificationCodeColumns()}`,
-        [organizationId, target, code],
+        [organizationId, target, code, purpose],
       );
       return res.rows[0];
     },
@@ -1524,15 +1524,16 @@ export const db = {
       organizationId: string,
       email: string,
       code: string,
+      purpose: "signup" | "password_reset" = "signup",
     ): Promise<{ ok: true; record: VerificationCodeRow } | { ok: false; error: "not_found" | "expired" | "locked" }> {
-      if (!usingPostgres) return mem.verificationCodes.consume(organizationId, email, code);
+      if (!usingPostgres) return mem.verificationCodes.consume(organizationId, email, code, purpose);
       const pool = await getPool();
       const target = email.trim().toLowerCase();
       const res = await pool.query(
         `SELECT ${verificationCodeColumns()} FROM verification_codes
-         WHERE organization_id = $1 AND email = $2 AND used_at IS NULL
+         WHERE organization_id = $1 AND email = $2 AND purpose = $3 AND used_at IS NULL
          ORDER BY created_at DESC LIMIT 1`,
-        [organizationId, target],
+        [organizationId, target, purpose],
       );
       const vc = res.rows[0] as VerificationCodeRow | undefined;
       if (!vc || vc.code !== code.trim()) {

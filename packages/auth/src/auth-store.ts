@@ -52,6 +52,13 @@ export class MemoryAuthStore implements AuthStore {
     return { ...user };
   }
 
+  async setPasswordHash(userId: string, passwordHash: string): Promise<UserRecord | null> {
+    const u = this.users.get(userId);
+    if (!u) return null;
+    u.passwordHash = passwordHash;
+    return { ...u };
+  }
+
   async getUserByEmail(email: string, organizationId: string): Promise<UserRecord | null> {
     const target = normEmail(email);
     for (const u of this.users.values()) {

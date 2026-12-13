@@ -101,6 +101,11 @@ class MemAuthStore implements AuthStore {
     return u ? this.toRecord(u) : null;
   }
 
+  async setPasswordHash(userId: string, passwordHash: string): Promise<UserRecord | null> {
+    const u = mem.users.setPasswordHash(userId, passwordHash);
+    return u ? this.toRecord(u) : null;
+  }
+
   async createSession(input: CreateSessionInput): Promise<SessionRecord> {
     const row = mem.sessions.create({
       tokenHash: input.tokenHash,
