@@ -26,8 +26,8 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-2 text-sm text-white/60">
-            Resident-Powered Leasing Infrastructure — The Missing Tile™ in
-            real-time occupied-unit showing coordination.
+            One platform, three services: Real Estate, Auto, and Labor.
+            The Missing Tile™, a product of IEC, Inc.
           </p>
         </div>
         <nav aria-label="Footer">

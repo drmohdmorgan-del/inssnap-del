@@ -50,6 +50,9 @@ describeMem("TASK-011 public pages render without auth", () => {
 
   it("/ contains the hero positioning and CTAs", () => {
     const html = htmlOf(HomePage);
+    expect(html).toContain("Real Estate");
+    expect(html).toContain("INSSNAPP Auto");
+    expect(html).toContain("INSSNAPP Labor");
     expect(html).toContain("Resident-Powered Leasing Infrastructure");
     expect(html).toContain("The Missing Tile");
     expect(html).toContain("Available NOW");
