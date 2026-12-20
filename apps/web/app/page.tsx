@@ -69,8 +69,8 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-white/70">
-              INSSNAPP is home to three different services, and each one has
-              its own sign-up and sign-in. Pick the one you came for: Real
+              INSSNAPP includes three different services, each with its own
+              sign-up and sign-in. Pick the one you came for: Real
               Estate (Bienes raíces), Auto, or Labor (Trabajo).
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -108,7 +108,7 @@ export default function HomePage() {
 
         <CtaBand
           title="Built one service at a time"
-          body="We are building and piloting Real Estate, Auto, and Labor in stages rather than all at once. If you would like to talk about a pilot, get in touch."
+          body="We are building and piloting Real Estate, Auto, and Labor in stages, not all at once. If you would like to talk about a pilot, get in touch."
         />
       </main>
       <SiteFooter />
