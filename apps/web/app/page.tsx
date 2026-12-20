@@ -7,16 +7,16 @@ import { CtaBand, NavyBand } from "../components/marketing/marketing-ui";
 export const metadata: Metadata = {
   title: "INSSNAPP — Real Estate · Auto · Labor",
   description:
-    "One INSSNAPP platform, three services: Real Estate showing coordination, Auto limo operating system, Labor job matching. In development and pilot.",
+    "INSSNAPP brings together three services that are still being built and piloted: showing coordination for occupied rental units, an operating system for limo companies, and job matching for labor and local services.",
 };
 
 const SERVICES = [
   {
     id: "real-estate",
-    badge: "In development — preparing for pilot",
+    badge: "In development, getting ready for a pilot",
     title: "INSSNAPP Real Estate",
     detail:
-      "Resident-Powered Leasing Infrastructure. The Missing Tile™ in real-time occupied-unit showing coordination — resident Available NOW, prospect request, optional broker gate, showing, outcome. Property management stays the system of record.",
+      "Resident-Powered Leasing Infrastructure (The Missing Tile™) coordinates showings of occupied rental units. A resident marks the unit Available NOW when a tour is okay, a prospect asks to see it, and a broker can be brought in if the building requires one. The visit and its outcome are recorded, while property management remains the system of record.",
     links: [
       { href: "/how-it-works", label: "How it works" },
       { href: "/roles", label: "Roles" },
@@ -27,10 +27,10 @@ const SERVICES = [
   },
   {
     id: "auto",
-    badge: "Pilot — coming soon",
+    badge: "Pilot coming soon",
     title: "INSSNAPP Auto",
     detail:
-      "IEC OS for Limo. A full operating system for limo and black-car companies: booking, dispatch, driver app, client page, legal-document verification, and reports. The company keeps its clients, cars, drivers, pricing, and money. Future home: auto.inssnapp.com.",
+      "An operating system built for limo and black-car companies, covering booking and dispatch, an app for drivers, a page for clients, checks on legal documents, and reports. The company keeps its own clients, cars, drivers, pricing, and money. It will eventually live at auto.inssnapp.com.",
     links: [
       { href: "https://insnapp-auto-inssnapp.vercel.app", label: "Open Auto" },
       { href: "https://insnapp-auto-inssnapp.vercel.app/signup", label: "Company sign up" },
@@ -39,10 +39,10 @@ const SERVICES = [
   },
   {
     id: "labor",
-    badge: "In development — pilot",
+    badge: "In development and pilot",
     title: "INSSNAPP Labor",
     detail:
-      "InSnap job matching for labor and services: consumers post a job, verified providers respond, work is tracked to completion. Future home: labor.inssnapp.com.",
+      "Job matching for labor and local services. A consumer posts a job, verified providers reply, and the work is tracked until it is done. It will eventually live at labor.inssnapp.com.",
     links: [
       { href: "https://insnap-job-engine.vercel.app", label: "Open Labor" },
       { href: "https://insnap-job-engine.vercel.app/consumer", label: "Post a job" },
@@ -60,7 +60,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-20">
             <BrandMark className="mx-auto h-16 w-16" />
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-brand-violet-light/40 bg-white/5 px-3 py-1 text-xs font-semibold text-brand-violet-light">
-              In development and pilot — three services, one platform
+              Still in development and pilot
             </p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
               INSSNAPP{" "}
@@ -69,9 +69,9 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-white/70">
-              One platform hosting three services. Choose your service below —
-              each has its own sign-up and sign-in. Real Estate / Bienes
-              raíces, Auto, Labor / Trabajo.
+              INSSNAPP is home to three different services, and each one has
+              its own sign-up and sign-in. Pick the one you came for: Real
+              Estate (Bienes raíces), Auto, or Labor (Trabajo).
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a href="#real-estate" className="rounded-xl bg-gradient-to-r from-brand-violet to-brand-violet-light px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110">Real Estate</a>
@@ -100,15 +100,15 @@ export default function HomePage() {
             ))}
           </div>
           <p className="mt-8 text-center text-sm text-brand-navy-light">
-            Questions:{" "}
+            Questions? Write to{" "}
             <a href="mailto:info@inssnapp.com" className="font-medium text-brand-violet">info@inssnapp.com</a>
-            {" "}· A product of IEC, Inc.
+            {". INSSNAPP is a product of IEC, Inc."}
           </p>
         </section>
 
         <CtaBand
-          title="One platform. Three services."
-          body="INSSNAPP is being built and piloted service by service — Real Estate, Auto, and Labor. Contact us to discuss a pilot."
+          title="Built one service at a time"
+          body="We are building and piloting Real Estate, Auto, and Labor in stages rather than all at once. If you would like to talk about a pilot, get in touch."
         />
       </main>
       <SiteFooter />

@@ -30,8 +30,8 @@ export default function RolesPage() {
             <SectionHeading
               dark
               eyebrow="Roles"
-              title="Five roles, five purpose-built experiences"
-              intro="Every role sees only what it needs for its part of the showing. Web portals for operations teams; mobile for residents, prospects, and brokers."
+              title="A different view for each role"
+              intro="Nobody needs to see everything. Operations teams work in web portals, while residents, prospects, and brokers use mobile views built around their part of the showing."
             />
           </div>
         </NavyBand>

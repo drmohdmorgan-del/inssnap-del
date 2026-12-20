@@ -63,7 +63,7 @@ describeMem("TASK-011 public pages render without auth", () => {
 
   it("/services lists all services", () => {
     const html = htmlOf(ServicesPage);
-    expect(html).toContain("All services");
+    expect(html).toContain("What INSSNAPP includes");
     expect(html).toContain("Showing Engine coordination");
     expect(html).toContain("Management web portal");
     expect(html).toContain("Control Center");

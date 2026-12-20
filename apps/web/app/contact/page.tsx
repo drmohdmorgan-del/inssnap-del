@@ -31,7 +31,7 @@ export default function ContactPage() {
               dark
               eyebrow="Contact"
               title="Talk to the INSSNAPP team"
-              intro="Questions about a pilot, partnerships, or how the Showing Engine fits your portfolio? Send us a note — a human replies to every message."
+              intro="Questions about a pilot, a partnership, or how the Showing Engine would fit your portfolio? Send us a note. A person replies to every message."
             />
           </div>
         </NavyBand>
@@ -57,8 +57,8 @@ export default function ContactPage() {
               <Card title="What happens next">
                 <p>
                   Your message lands directly with the INSSNAPP team. Expect a
-                  personal reply, not an autoresponder — usually within one
-                  business day.
+                  personal reply rather than an autoresponder, usually within
+                  one business day.
                 </p>
               </Card>
             </div>

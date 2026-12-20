@@ -30,8 +30,8 @@ export default function ServicesPage() {
             <SectionHeading
               dark
               eyebrow="Services"
-              title="All services, one coordinated platform"
-              intro="A real-time leasing coordination layer for occupied residential units, being built for the pilot — management remains the system of record for property and unit eligibility throughout."
+              title="What INSSNAPP includes"
+              intro="INSSNAPP coordinates showings of occupied residential units in real time and is being built for the pilot. Management remains the system of record for which properties and units are eligible."
             />
           </div>
         </NavyBand>

@@ -26,8 +26,8 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-2 text-sm text-white/60">
-            One platform, three services: Real Estate, Auto, and Labor.
-            The Missing Tile™, a product of IEC, Inc.
+            Real Estate, Auto, and Labor under one roof. The Missing Tile™,
+            a product of IEC, Inc.
           </p>
         </div>
         <nav aria-label="Footer">
@@ -68,7 +68,7 @@ export function SiteFooter() {
             Consultants, Inc.). All rights reserved. Developed by IEC, Inc.
           </p>
           <p className="text-xs text-white/40">
-            Currently in development and pilot — product details may change.
+            Still in development and pilot, so product details may change.
           </p>
         </div>
       </div>

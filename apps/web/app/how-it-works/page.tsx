@@ -14,7 +14,7 @@ import { WORKFLOW_STEPS } from "../../components/marketing/marketing-content";
 export const metadata: Metadata = {
   title: "How it works — INSSNAPP",
   description:
-    "The INSSNAPP end-to-end workflow: from management sign up to lease — Management sync, Resident Available NOW, prospect request, resident accept, broker gate, confirmation, showing, completion, Apply / Watch / Decline.",
+    "How an INSSNAPP showing moves from management sign-up to lease: management sync, Resident Available NOW, prospect request, resident acceptance, broker gate, confirmation, showing, completion, and the Apply, Watch, or Decline outcome.",
 };
 
 const ENGINE_STATES = [
@@ -41,8 +41,8 @@ export default function HowItWorksPage() {
             <SectionHeading
               dark
               eyebrow="How it works"
-              title="From management sign up to lease"
-              intro="Management owns the platform, the leads, and the prospects. Each step hands off cleanly to the next — and the Showing Engine guards every transition."
+              title="From management sign-up to lease"
+              intro="Management keeps control of its properties, leads, and prospects. As a showing moves from one step to the next, the Showing Engine checks each change before it goes ahead."
             />
           </div>
         </NavyBand>
@@ -66,8 +66,9 @@ export default function HowItWorksPage() {
           </ol>
 
           <p className="mt-10 text-center text-sm text-brand-navy-light">
-            One authoritative state machine — portals and mobile apps request
-            transitions, the engine approves them:
+            One state machine runs the whole flow. Portals and mobile apps
+            request each change, and the engine decides whether it can go
+            ahead:
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             {ENGINE_STATES.map((state) => (
@@ -83,7 +84,7 @@ export default function HowItWorksPage() {
 
         <CtaBand
           title="Follow the full workflow live"
-          body="The workflow is running in the portal today — sign in to explore the management and Control Center views, or contact us about a pilot."
+          body="You can sign in to explore the management and Control Center views in the portal, or contact us if you would like to discuss a pilot."
         />
       </main>
       <SiteFooter />

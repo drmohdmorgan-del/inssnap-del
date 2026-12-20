@@ -32,7 +32,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     title: "Resident Available NOW",
     detail:
-      "A participating resident controls a simple Available NOW status — the resident decides when their occupied unit can be shown.",
+      "A participating resident controls a simple Available NOW status and decides when their occupied unit can be shown.",
   },
   {
     title: "Prospect request",
@@ -67,7 +67,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     title: "Apply / Watch / Decline",
     detail:
-      "After the tour, the prospect selects Apply, Watch, or Decline — closing the loop back to leasing.",
+      "After the tour, the prospect chooses Apply, Watch, or Decline, and that outcome goes back to leasing.",
   },
 ];
 
@@ -149,10 +149,10 @@ export const SERVICE_CARDS: ServiceCard[] = [
   {
     title: "Showing Engine coordination",
     detail:
-      "The authoritative state machine behind every showing — eligibility enforced up front, every transition guarded.",
+      "The state machine behind every showing. It checks eligibility up front and guards every change of status.",
     bullets: [
       "Unit-level locking prevents double-booking",
-      "Idempotent transitions — safe retries",
+      "Safe retries on every transition",
       "Role policy enforced on every transition",
       "Immutable audit event for every material step",
     ],
@@ -215,4 +215,4 @@ export const SERVICE_CARDS: ServiceCard[] = [
 ];
 
 export const MOBILE_NOTE =
-  "One Expo codebase powers the resident, prospect, and broker experiences — role-based views on iOS and Android, designed as one-screen workflows.";
+  "The resident, prospect, and broker experiences share one Expo codebase, with role-based, one-screen views on iOS and Android.";
