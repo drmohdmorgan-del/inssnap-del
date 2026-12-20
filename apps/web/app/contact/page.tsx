@@ -14,7 +14,7 @@ import { ContactForm } from "./ContactForm";
 export const metadata: Metadata = {
   title: "Contact us — INSSNAPP",
   description:
-    "Talk to the INSSNAPP team about pilots, partnerships, and the Showing Engine.",
+    "Questions about a pilot or a partnership? Write to the INSSNAPP team.",
 };
 
 export default function ContactPage() {
@@ -31,7 +31,7 @@ export default function ContactPage() {
               dark
               eyebrow="Contact"
               title="Talk to the INSSNAPP team"
-              intro="Questions about a pilot, a partnership, or how the Showing Engine would fit your portfolio? Send us a note. A person replies to every message."
+              intro="Thinking about a pilot? Not sure INSSNAPP fits your buildings? Send a note. A person reads it, and a person writes back."
             />
           </div>
         </NavyBand>
@@ -44,7 +44,7 @@ export default function ContactPage() {
             <div className="flex flex-col gap-5 lg:col-span-2">
               <Card title="Email us directly">
                 <p>
-                  Prefer your own inbox? Reach us anytime at{" "}
+                  Prefer email? Write to us at{" "}
                   <a
                     href="mailto:info@inssnapp.com"
                     className="font-semibold text-brand-violet hover:text-brand-violet-light"
@@ -56,9 +56,7 @@ export default function ContactPage() {
               </Card>
               <Card title="What happens next">
                 <p>
-                  Your message lands directly with the INSSNAPP team. Expect a
-                  personal reply rather than an autoresponder, usually within
-                  one business day.
+                  Your note goes straight to the INSSNAPP team. No autoresponder. We usually reply within one business day.
                 </p>
               </Card>
             </div>

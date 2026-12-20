@@ -34,7 +34,7 @@ export function ContactForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error ?? "Something went wrong. Please try again.");
+        setError(data.error ?? "That did not go through. Please try again.");
         setStatus("error");
         return;
       }
@@ -55,7 +55,7 @@ export function ContactForm() {
         </div>
         <h2 className="mt-4 text-2xl font-bold tracking-tight text-brand-navy">Message received</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-brand-navy-light">
-          Thanks for reaching out — the INSSNAPP team will get back to you at{" "}
+          Thanks for writing. We will reply to{" "}
           <span className="font-semibold text-brand-navy">{email}</span> shortly.
         </p>
       </div>
@@ -139,7 +139,7 @@ export function ContactForm() {
         <textarea
           id="contact-message"
           className={`${inputClass} min-h-32 resize-y`}
-          placeholder="Tell us about your portfolio, your role, or what you'd like to see in a pilot…"
+          placeholder="Tell us about your buildings, your role, or what you want from a pilot…"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           required
@@ -159,7 +159,7 @@ export function ContactForm() {
         {status === "sending" ? "Sending…" : "Send message"}
       </button>
       <p className="mt-3 text-xs text-brand-navy-light/50">
-        We reply to every message. Your details are only used to respond to your inquiry.
+        We answer every message. We use your details only to reply to you.
       </p>
     </form>
   );

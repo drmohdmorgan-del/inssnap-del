@@ -26,8 +26,7 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-2 text-sm text-white/60">
-            Real Estate, Auto, and Labor under one roof. The Missing Tile™,
-            a product of IEC, Inc.
+            Real Estate, Auto, and Labor, under one roof. The Missing Tile™, a product of IEC, Inc.
           </p>
         </div>
         <nav aria-label="Footer">
@@ -50,7 +49,7 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-semibold text-white">Contact</p>
           <p className="mt-2 text-sm text-white/60">
-            To discuss a pilot or partnership, reach the INSSNAPP team at{" "}
+            For a pilot or a partnership, write to{" "}
             <a
               href="mailto:info@inssnapp.com"
               className="font-medium text-brand-violet-light hover:text-white"
@@ -68,7 +67,7 @@ export function SiteFooter() {
             Consultants, Inc.). All rights reserved. Developed by IEC, Inc.
           </p>
           <p className="text-xs text-white/40">
-            Still in development and pilot, so product details may change.
+            Still in development and pilot. Details may change.
           </p>
         </div>
       </div>

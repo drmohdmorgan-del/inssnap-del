@@ -14,7 +14,7 @@ import { SERVICE_CARDS } from "../../components/marketing/marketing-content";
 export const metadata: Metadata = {
   title: "Services — INSSNAPP",
   description:
-    "All INSSNAPP services: Showing Engine coordination, management and Control Center portals, resident, prospect, and broker mobile experiences.",
+    "What INSSNAPP includes: showing coordination, the management and Control Center portals, and the mobile views for residents, prospects, and brokers.",
 };
 
 export default function ServicesPage() {
@@ -30,8 +30,8 @@ export default function ServicesPage() {
             <SectionHeading
               dark
               eyebrow="Services"
-              title="What INSSNAPP includes"
-              intro="INSSNAPP coordinates showings of occupied residential units in real time and is being built for the pilot. Management remains the system of record for which properties and units are eligible."
+              title="All services, working as one"
+              intro="INSSNAPP coordinates tours of homes people still live in. We are building it for a pilot now. Management always decides which units are eligible."
             />
           </div>
         </NavyBand>
@@ -48,8 +48,8 @@ export default function ServicesPage() {
         </section>
 
         <CtaBand
-          title="See the services in action"
-          body="Sign in to the portal or contact us to discuss a pilot of the INSSNAPP services."
+          title="Want to see it work?"
+          body="Sign in to the portal, or write to us about running a pilot."
         />
       </main>
       <SiteFooter />

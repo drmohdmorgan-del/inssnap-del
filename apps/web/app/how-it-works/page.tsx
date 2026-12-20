@@ -14,7 +14,7 @@ import { WORKFLOW_STEPS } from "../../components/marketing/marketing-content";
 export const metadata: Metadata = {
   title: "How it works — INSSNAPP",
   description:
-    "How an INSSNAPP showing moves from management sign-up to lease: management sync, Resident Available NOW, prospect request, resident acceptance, broker gate, confirmation, showing, completion, and the Apply, Watch, or Decline outcome.",
+    "How a showing moves through INSSNAPP, from management sign-up to a signed lease.",
 };
 
 const ENGINE_STATES = [
@@ -42,7 +42,7 @@ export default function HowItWorksPage() {
               dark
               eyebrow="How it works"
               title="From management sign-up to lease"
-              intro="Management keeps control of its properties, leads, and prospects. As a showing moves from one step to the next, the Showing Engine checks each change before it goes ahead."
+              intro="Management keeps the leads and the prospects. INSSNAPP just moves each showing from one step to the next, and it does not let a step get skipped."
             />
           </div>
         </NavyBand>
@@ -66,9 +66,7 @@ export default function HowItWorksPage() {
           </ol>
 
           <p className="mt-10 text-center text-sm text-brand-navy-light">
-            One state machine runs the whole flow. Portals and mobile apps
-            request each change, and the engine decides whether it can go
-            ahead:
+            Every showing sits in one state at a time. The portals and the app ask to move it forward. The engine checks the rules, then says yes or no:
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             {ENGINE_STATES.map((state) => (
@@ -83,8 +81,8 @@ export default function HowItWorksPage() {
         </section>
 
         <CtaBand
-          title="Follow the full workflow live"
-          body="You can sign in to explore the management and Control Center views in the portal, or contact us if you would like to discuss a pilot."
+          title="See the workflow for yourself"
+          body="Sign in to look around the management and Control Center views. Or contact us if a pilot sounds right for your buildings."
         />
       </main>
       <SiteFooter />

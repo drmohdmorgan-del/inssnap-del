@@ -27,47 +27,47 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     title: "Management sync",
     detail:
-      "Management synchronizes eligible property and unit information through a PMS adapter. The management company remains the system of record for eligibility.",
+      "Management sends over the units that are allowed to be shown. A unit that is not eligible never shows up for a prospect. Management, not INSSNAPP, decides which units qualify.",
   },
   {
     title: "Resident Available NOW",
     detail:
-      "A participating resident controls a simple Available NOW status and decides when their occupied unit can be shown.",
+      "The person living in the unit flips a simple switch: Available NOW. Nobody books a tour of their home until they say the time works.",
   },
   {
     title: "Prospect request",
     detail:
-      "A prospective tenant requests access to an eligible unit. Private resident contact information is never shared with the prospect.",
+      "A prospect asks to see a unit. They never get the resident's phone number or email. The request goes through INSSNAPP, and that is where it stays.",
   },
   {
     title: "Resident accept",
     detail:
-      "The resident accepts or declines the request. A showing only moves forward when the resident says yes.",
+      "The resident says yes or no. No answer, no showing. It really is that simple.",
   },
   {
     title: "Broker gate (optional)",
     detail:
-      "When broker participation is required, the optional broker gate assigns or confirms broker involvement before the showing is locked in.",
+      "Some buildings want a broker involved. When they do, the broker is assigned and confirmed before anyone locks in a time.",
   },
   {
     title: "Confirmed",
     detail:
-      "The Showing Engine confirms the workflow and locks the unit, preventing conflicting active showings for the same unit.",
+      "Once everyone agrees, the unit is locked for that slot. Two tours cannot land on the same home at the same time.",
   },
   {
     title: "Showing",
     detail:
-      "Check-in opens the showing. The engine tracks it in progress until the tour is complete.",
+      "The tour starts with a check-in. INSSNAPP follows it until the visitor leaves.",
   },
   {
     title: "Completed",
     detail:
-      "Completion releases the unit lock and enables the prospect's outcome step.",
+      "When the tour ends, the lock comes off. Then the prospect decides what to do next.",
   },
   {
     title: "Apply / Watch / Decline",
     detail:
-      "After the tour, the prospect chooses Apply, Watch, or Decline, and that outcome goes back to leasing.",
+      "Apply, keep watching the unit, or pass. The prospect picks one, and leasing sees the answer right away.",
   },
 ];
 
@@ -82,58 +82,58 @@ export const ROLE_CARDS: RoleCard[] = [
   {
     role: "Management",
     platform: "Web",
-    headline: "Portfolio and unit oversight",
+    headline: "See every building and unit in one place",
     bullets: [
-      "Dashboard with live showing activity",
-      "Properties, buildings, and unit management",
-      "Resident enrollment and participation",
-      "PMS synchronization and connection status",
-      "Reporting: funnel, response times, participation",
+      "Watch showings as they happen",
+      "Keep properties, buildings, and units up to date",
+      "Invite residents and see who joined",
+      "Check that the PMS feed is connected",
+      "Reports on requests, response times, and participation",
     ],
   },
   {
     role: "Control Center / Super Admin",
     platform: "Web",
-    headline: "Platform-wide operations",
+    headline: "The view across the whole platform",
     bullets: [
-      "Organization overview",
-      "Showing Engine workflow monitor",
-      "Integration health and status",
+      "Every organization at a glance",
+      "Follow each showing from request to outcome",
+      "See whether each integration is healthy",
       "Audit log and security events",
-      "System administration and feature flags",
+      "System settings and feature switches",
     ],
   },
   {
     role: "Resident",
     platform: "Mobile",
-    headline: "Current tenant, in control",
+    headline: "It is your home. You set the times.",
     bullets: [
-      "Available NOW availability toggle",
-      "Verified resident and unit status",
-      "Incoming showing requests",
-      "Accept or decline, live showing status",
-      "Complete and rate after the tour",
+      "One switch: Available NOW, or not",
+      "Your resident and unit status, verified",
+      "Showing requests come to you first",
+      "Accept or decline, then follow the tour live",
+      "Close out the tour and rate how it went",
     ],
   },
   {
     role: "Prospect",
     platform: "Mobile",
-    headline: "Prospective tenant experience",
+    headline: "Looking for a place? Start here.",
     bullets: [
-      "Discover eligible units and unit details",
-      "Request a showing in one step",
-      "Live request and showing status",
-      "Apply, Watch, or Decline after the tour",
+      "Browse units that can actually be shown",
+      "Ask for a tour in one step",
+      "See where your request stands, live",
+      "After the tour: apply, watch, or pass",
     ],
   },
   {
     role: "Broker",
     platform: "Mobile",
-    headline: "Optional broker participation",
+    headline: "Brought in when the building wants a broker",
     bullets: [
-      "Assignment queue for required showings",
-      "Accept or decline assignments",
-      "Check-in and live showing status",
+      "Your assigned showings, in one queue",
+      "Take an assignment or turn it down",
+      "Check in and follow the tour live",
       "Complete and rate after the tour",
     ],
   },
@@ -149,65 +149,65 @@ export const SERVICE_CARDS: ServiceCard[] = [
   {
     title: "Showing Engine coordination",
     detail:
-      "The state machine behind every showing. It checks eligibility up front and guards every change of status.",
+      "This is the part that keeps showings honest. Eligibility is checked before a request goes anywhere, and no step can be skipped.",
     bullets: [
-      "Unit-level locking prevents double-booking",
-      "Safe retries on every transition",
-      "Role policy enforced on every transition",
-      "Immutable audit event for every material step",
+      "A unit is locked during its slot, so it cannot be double-booked",
+      "Safe to retry. Tapping twice does not create two bookings.",
+      "Each role can only do what its role allows",
+      "Every important step is written to an audit log that cannot be edited",
     ],
   },
   {
     title: "Management web portal",
     detail:
-      "The desktop operations surface for property management teams.",
+      "Where property teams run the day to day, on a desktop.",
     bullets: [
-      "Dashboard and live showings monitor",
-      "Properties, units, and eligibility",
-      "Resident enrollment and participation",
-      "Basic reports and PMS connection status",
+      "A dashboard that shows tours as they happen",
+      "Properties, units, and who is eligible",
+      "Resident sign-ups and participation",
+      "Simple reports, plus PMS connection status",
     ],
   },
   {
     title: "Resident mobile experience",
     detail:
-      "One-screen workflow for the current tenant.",
+      "Built for the person who lives there. One screen does the job.",
     bullets: [
-      "Available NOW toggle",
-      "Incoming request inbox",
-      "Accept / decline with one tap",
-      "Live status, completion, and rating",
+      "The Available NOW switch",
+      "Requests land in one inbox",
+      "Accept or decline with one tap",
+      "Live status, close-out, and rating",
     ],
   },
   {
     title: "Prospect mobile experience",
     detail:
-      "One-screen workflow for the prospective tenant.",
+      "For the person hoping to move in. Also one screen.",
     bullets: [
-      "Eligible unit discovery and details",
-      "Request showing without resident contact details",
-      "Live request and tour status",
-      "Apply / Watch / Decline outcomes",
+      "Find eligible units and read the details",
+      "Request a tour without ever seeing the resident's contact details",
+      "Follow your request and your tour, live",
+      "Finish with apply, watch, or decline",
     ],
   },
   {
     title: "Broker mobile experience",
     detail:
-      "One-screen workflow for broker participation.",
+      "For brokers, when a building brings one in.",
     bullets: [
-      "Assignment queue",
-      "Accept / decline assignments",
-      "Check-in support for the showing",
-      "Completion and rating",
+      "Assigned showings in one queue",
+      "Accept or decline each assignment",
+      "Check in when the tour starts",
+      "Close out and rate the tour",
     ],
   },
   {
     title: "Control Center",
     detail:
-      "The INSSNAPP super-admin surface for platform operations.",
+      "The super-admin side. This is where IEC runs the platform itself.",
     bullets: [
-      "Organization overview",
-      "Workflow monitor and engine health",
+      "Every organization at a glance",
+      "Showing workflow and engine health",
       "Integration status",
       "Audit log and security events",
     ],
@@ -215,4 +215,4 @@ export const SERVICE_CARDS: ServiceCard[] = [
 ];
 
 export const MOBILE_NOTE =
-  "The resident, prospect, and broker experiences share one Expo codebase, with role-based, one-screen views on iOS and Android.";
+  "Residents, prospects, and brokers each get their own view in the same app. It runs on iOS and Android, and each job fits on one screen.";

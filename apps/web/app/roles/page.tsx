@@ -14,7 +14,7 @@ import { MOBILE_NOTE, ROLE_CARDS } from "../../components/marketing/marketing-co
 export const metadata: Metadata = {
   title: "Roles — INSSNAPP",
   description:
-    "The five INSSNAPP roles: Management, Control Center / Super Admin, Resident, Prospect, and Broker — and what each gets.",
+    "Five kinds of people use INSSNAPP: management, Control Center, residents, prospects, and brokers. Here is what each one sees.",
 };
 
 export default function RolesPage() {
@@ -30,8 +30,8 @@ export default function RolesPage() {
             <SectionHeading
               dark
               eyebrow="Roles"
-              title="A different view for each role"
-              intro="Nobody needs to see everything. Operations teams work in web portals, while residents, prospects, and brokers use mobile views built around their part of the showing."
+              title="Five roles. Five different views."
+              intro="Nobody sees more than their part of the showing. Operations teams work on the web. Residents, prospects, and brokers use the phone."
             />
           </div>
         </NavyBand>
@@ -57,7 +57,7 @@ export default function RolesPage() {
 
         <CtaBand
           title="Which role fits you?"
-          body="Sign in to the portal for the management and Control Center views, or contact us to discuss a pilot and the mobile experiences."
+          body="Sign in for the management and Control Center views, or write to us about a pilot."
         />
       </main>
       <SiteFooter />
