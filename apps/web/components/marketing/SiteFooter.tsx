@@ -67,7 +67,7 @@ export function SiteFooter() {
             Consultants, Inc.). All rights reserved.
           </p>
           <p className="text-xs text-white/40">
-            Still in development and pilot testing. Details may change.
+            Still in development and pilot testing.
           </p>
         </div>
       </div>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const SERVICES = [
   {
     id: "real-estate",
-    badge: "In development, getting ready for a pilot",
+    badge: "In development",
     title: "INSSNAPP Real Estate",
     detail:
       "Resident-Powered Leasing Infrastructure (The Missing Tile™) coordinates showings of occupied rental units. A resident marks the unit Available NOW when a tour is acceptable, a prospect asks to see it, and a broker can be brought in if the building requires one. The visit and its outcome are recorded, while property management remains the system of record.",
@@ -27,10 +27,10 @@ const SERVICES = [
   },
   {
     id: "auto",
-    badge: "Pilot coming soon",
+    badge: "In pilot testing",
     title: "INSSNAPP Auto",
     detail:
-      "An operating system built for limo and black-car companies, covering booking and dispatch, an app for drivers, a page for clients, legal-document checks, and reports. The company keeps its own clients, cars, drivers, pricing, and money. It will eventually live at auto.inssnapp.com.",
+      "An operating system built for limo and black-car companies, covering booking and dispatch, an app for drivers, a page for clients, legal-document checks, and reports. The company keeps its own clients, cars, drivers, pricing, and money.",
     links: [
       { href: "https://insnapp-auto-inssnapp.vercel.app", label: "Open Auto" },
       { href: "https://insnapp-auto-inssnapp.vercel.app/signup", label: "Company sign-up" },
@@ -42,7 +42,7 @@ const SERVICES = [
     badge: "In development and pilot testing",
     title: "INSSNAPP Labor",
     detail:
-      "Job matching for labor and local services. A consumer posts a job, verified providers reply, and the work is tracked until it is done. It will eventually live at labor.inssnapp.com.",
+      "Job matching for labor and local services. A consumer posts a job, verified providers reply, and the work is tracked until it is done.",
     links: [
       { href: "https://insnap-job-engine.vercel.app", label: "Open Labor" },
       { href: "https://insnap-job-engine.vercel.app/consumer", label: "Post a job" },
@@ -71,7 +71,7 @@ export default function HomePage() {
             <p className="mx-auto mt-4 max-w-2xl text-lg text-white/70">
               INSSNAPP includes three different services, each with its own
               sign-up and sign-in. Pick the one you came for: Real
-              Estate (Bienes raíces), Auto, or Labor (Trabajo).
+              Estate, Auto, or Labor.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a href="#real-estate" className="rounded-xl bg-gradient-to-r from-brand-violet to-brand-violet-light px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110">Real Estate</a>
