@@ -30,7 +30,7 @@ export default function ServicesPage() {
             <SectionHeading
               dark
               eyebrow="Services"
-              title="All services, working as one"
+              title="What INSSNAPP covers"
               intro="INSSNAPP coordinates tours of occupied homes. We are building it now. Management always decides which units are eligible."
             />
           </div>

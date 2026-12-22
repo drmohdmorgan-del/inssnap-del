@@ -208,7 +208,7 @@ function LicenseCard() {
       {info.licenseStatus === "pending" && (
         <p className="mt-1 text-xs text-slate-600">
           License {info.licenseNumber} ({info.licenseState}) is awaiting verification by
-          management. Lead assignments unlock once it verifies.
+          management. You can take lead assignments once management verifies it.
         </p>
       )}
       {info.licenseStatus === "none" && (

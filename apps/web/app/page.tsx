@@ -107,7 +107,7 @@ export default function HomePage() {
         </section>
 
         <CtaBand
-          title="Built one service at a time"
+          title="Real Estate, Auto, and Labor, in stages"
           body="We are building and piloting Real Estate, Auto, and Labor in stages, not all at once. If you would like to talk about a pilot, get in touch."
         />
       </main>
