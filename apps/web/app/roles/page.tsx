@@ -30,7 +30,7 @@ export default function RolesPage() {
             <SectionHeading
               dark
               eyebrow="Roles"
-              title="Five roles. Five different views."
+              title="Five roles, five different views."
               intro="Nobody sees more than their part of the showing. Operations teams work on the web. Residents, prospects, and brokers use the phone."
             />
           </div>

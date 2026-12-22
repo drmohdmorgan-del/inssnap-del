@@ -25,34 +25,34 @@ export type WorkflowStep = { title: string; detail: string };
 /** End-to-end workflow: from management sign-up to lease. */
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
-    title: "Management sync",
+    title: "Management sends eligible units",
     detail:
-      "Management sends over the units that are allowed to be shown. A unit that is not eligible never shows up for a prospect. Management, not INSSNAPP, decides which units qualify.",
+      "Management sends the units approved for showing. A unit that is not eligible never appears for a prospect. Management, not INSSNAPP, decides which units qualify.",
   },
   {
     title: "Resident Available NOW",
     detail:
-      "The person living in the unit flips a simple switch: Available NOW. Nobody books a tour of their home until they say the time works.",
+      "The person living in the unit flips a simple switch: Available NOW. Nobody books a tour of their home until the resident confirms that the time works.",
   },
   {
     title: "Prospect request",
     detail:
-      "A prospect asks to see a unit. They never get the resident's phone number or email. The request goes through INSSNAPP, and that is where it stays.",
+      "A prospect asks to see a unit. They never get the resident's phone number or email. The request goes through INSSNAPP and remains there.",
   },
   {
-    title: "Resident accept",
+    title: "Resident accepts",
     detail:
-      "The resident says yes or no. No answer, no showing. It really is that simple.",
+      "The resident says yes or no. No answer, no showing.",
   },
   {
-    title: "Broker gate (optional)",
+    title: "Broker check (optional)",
     detail:
-      "Some buildings want a broker involved. When they do, the broker is assigned and confirmed before anyone locks in a time.",
+      "Some buildings want a broker involved. When they do, the broker is assigned and confirmed before anyone confirms a time.",
   },
   {
     title: "Confirmed",
     detail:
-      "Once everyone agrees, the unit is locked for that slot. Two tours cannot land on the same home at the same time.",
+      "Once everyone agrees, the unit is held for that time slot. Two tours cannot be scheduled for the same home at the same time.",
   },
   {
     title: "Showing",
@@ -62,12 +62,12 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     title: "Completed",
     detail:
-      "When the tour ends, the lock comes off. Then the prospect decides what to do next.",
+      "When the tour ends, the hold is released. Then the prospect decides what to do next.",
   },
   {
     title: "Apply / Watch / Decline",
     detail:
-      "Apply, keep watching the unit, or pass. The prospect picks one, and leasing sees the answer right away.",
+      "Apply, keep watching the unit, or pass. The prospect picks one, and leasing sees the answer immediately.",
   },
 ];
 
@@ -147,20 +147,20 @@ export type ServiceCard = {
 
 export const SERVICE_CARDS: ServiceCard[] = [
   {
-    title: "Showing Engine coordination",
+    title: "Showing-engine coordination",
     detail:
-      "This is the part that keeps showings honest. Eligibility is checked before a request goes anywhere, and no step can be skipped.",
+      "This service keeps the showing process controlled and transparent. Eligibility is checked before a request goes anywhere, and no step can be skipped.",
     bullets: [
-      "A unit is locked during its slot, so it cannot be double-booked",
+      "A unit is held during its time slot, so it cannot be double-booked.",
       "Safe to retry. Tapping twice does not create two bookings.",
-      "Each role can only do what its role allows",
+      "Each role may perform only the actions its permissions allow.",
       "Every important step is written to an audit log that cannot be edited",
     ],
   },
   {
     title: "Management web portal",
     detail:
-      "Where property teams run the day to day, on a desktop.",
+      "Where property teams run the day-to-day, on a desktop.",
     bullets: [
       "A dashboard that shows tours as they happen",
       "Properties, units, and who is eligible",
@@ -171,7 +171,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
   {
     title: "Resident mobile experience",
     detail:
-      "Built for the person who lives there. One screen does the job.",
+      "Built for the person who lives there. One screen handles the task.",
     bullets: [
       "The Available NOW switch",
       "Requests land in one inbox",
@@ -182,7 +182,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
   {
     title: "Prospect mobile experience",
     detail:
-      "For the person hoping to move in. Also one screen.",
+      "For the person hoping to move in. It also works on one screen.",
     bullets: [
       "Find eligible units and read the details",
       "Request a tour without ever seeing the resident's contact details",
@@ -204,7 +204,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
   {
     title: "Control Center",
     detail:
-      "The super-admin side. This is where IEC runs the platform itself.",
+      "The Super Admin side. This is where IEC runs the platform itself.",
     bullets: [
       "Every organization at a glance",
       "Showing workflow and engine health",

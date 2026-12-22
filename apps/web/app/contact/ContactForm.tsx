@@ -116,7 +116,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="contact-role" className="mb-1.5 block text-sm font-medium text-brand-navy">
-            I am a
+            I am a:
           </label>
           <select
             id="contact-role"

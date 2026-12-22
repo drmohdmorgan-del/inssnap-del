@@ -16,7 +16,7 @@ const SERVICES = [
     badge: "In development, getting ready for a pilot",
     title: "INSSNAPP Real Estate",
     detail:
-      "Resident-Powered Leasing Infrastructure (The Missing Tile™) coordinates showings of occupied rental units. A resident marks the unit Available NOW when a tour is okay, a prospect asks to see it, and a broker can be brought in if the building requires one. The visit and its outcome are recorded, while property management remains the system of record.",
+      "Resident-Powered Leasing Infrastructure (The Missing Tile™) coordinates showings of occupied rental units. A resident marks the unit Available NOW when a tour is acceptable, a prospect asks to see it, and a broker can be brought in if the building requires one. The visit and its outcome are recorded, while property management remains the system of record.",
     links: [
       { href: "/how-it-works", label: "How it works" },
       { href: "/roles", label: "Roles" },
@@ -30,16 +30,16 @@ const SERVICES = [
     badge: "Pilot coming soon",
     title: "INSSNAPP Auto",
     detail:
-      "An operating system built for limo and black-car companies, covering booking and dispatch, an app for drivers, a page for clients, checks on legal documents, and reports. The company keeps its own clients, cars, drivers, pricing, and money. It will eventually live at auto.inssnapp.com.",
+      "An operating system built for limo and black-car companies, covering booking and dispatch, an app for drivers, a page for clients, legal-document checks, and reports. The company keeps its own clients, cars, drivers, pricing, and money. It will eventually live at auto.inssnapp.com.",
     links: [
       { href: "https://insnapp-auto-inssnapp.vercel.app", label: "Open Auto" },
-      { href: "https://insnapp-auto-inssnapp.vercel.app/signup", label: "Company sign up" },
+      { href: "https://insnapp-auto-inssnapp.vercel.app/signup", label: "Company sign-up" },
       { href: "https://insnapp-auto-inssnapp.vercel.app/login", label: "Sign in" },
     ],
   },
   {
     id: "labor",
-    badge: "In development and pilot",
+    badge: "In development and pilot testing",
     title: "INSSNAPP Labor",
     detail:
       "Job matching for labor and local services. A consumer posts a job, verified providers reply, and the work is tracked until it is done. It will eventually live at labor.inssnapp.com.",
@@ -60,10 +60,10 @@ export default function HomePage() {
           <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-20">
             <BrandMark className="mx-auto h-16 w-16" />
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-brand-violet-light/40 bg-white/5 px-3 py-1 text-xs font-semibold text-brand-violet-light">
-              Still in development and pilot
+              Still in development and pilot testing
             </p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              INSSNAPP{" "}
+              INSSNAPP —{" "}
               <span className="bg-gradient-to-r from-brand-violet-light to-brand-violet bg-clip-text text-transparent">
                 Real Estate · Auto · Labor
               </span>

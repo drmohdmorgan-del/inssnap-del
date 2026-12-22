@@ -56,7 +56,7 @@ export default function ContactPage() {
               </Card>
               <Card title="What happens next">
                 <p>
-                  Your note goes straight to the INSSNAPP team. No autoresponder. We usually reply within one business day.
+                  Your note goes straight to the INSSNAPP team. You will not receive an autoresponder. We usually reply within one business day.
                 </p>
               </Card>
             </div>

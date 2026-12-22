@@ -64,18 +64,18 @@ describeMem("TASK-011 public pages render without auth", () => {
   it("/services lists all services", () => {
     const html = htmlOf(ServicesPage);
     expect(html).toContain("All services, working as one");
-    expect(html).toContain("Showing Engine coordination");
+    expect(html).toContain("Showing-engine coordination");
     expect(html).toContain("Management web portal");
     expect(html).toContain("Control Center");
   });
 
   it("/how-it-works covers the full workflow", () => {
     const html = htmlOf(HowItWorksPage);
-    expect(html).toContain("Management sync");
+    expect(html).toContain("Management sends eligible units");
     expect(html).toContain("Resident Available NOW");
-    expect(html).toContain("Broker gate (optional)");
+    expect(html).toContain("Broker check (optional)");
     expect(html).toContain("Apply / Watch / Decline");
-    expect(html).toContain("CONFIRMED");
+    expect(html).toContain("Confirmed");
   });
 
   it("/roles covers all five roles", () => {

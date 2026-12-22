@@ -26,7 +26,7 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-2 text-sm text-white/60">
-            Real Estate, Auto, and Labor, under one roof. The Missing Tile™, a product of IEC, Inc.
+            Real Estate, Auto, and Labor, under one roof.
           </p>
         </div>
         <nav aria-label="Footer">
@@ -64,10 +64,10 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 sm:px-6">
           <p className="text-xs text-white/40">
             © 2026 INSSNAPP — a product of IEC, Inc. (International Empire
-            Consultants, Inc.). All rights reserved. Developed by IEC, Inc.
+            Consultants, Inc.). All rights reserved.
           </p>
           <p className="text-xs text-white/40">
-            Still in development and pilot. Details may change.
+            Still in development and pilot testing. Details may change.
           </p>
         </div>
       </div>

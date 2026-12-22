@@ -31,7 +31,7 @@ export default function ServicesPage() {
               dark
               eyebrow="Services"
               title="All services, working as one"
-              intro="INSSNAPP coordinates tours of homes people still live in. We are building it for a pilot now. Management always decides which units are eligible."
+              intro="INSSNAPP coordinates tours of occupied homes. We are building it for a pilot now. Management always decides which units are eligible."
             />
           </div>
         </NavyBand>
