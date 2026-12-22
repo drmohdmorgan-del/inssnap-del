@@ -30,8 +30,8 @@ export default function RolesPage() {
             <SectionHeading
               dark
               eyebrow="Roles"
-              title="Five roles, five different views."
-              intro="Nobody sees more than their part of the showing. Operations teams work on the web. Residents, prospects, and brokers use the phone."
+              title="What each person sees"
+              intro="Nobody sees beyond their own part of a showing. Operations teams work on the web; residents, prospects, and brokers are on their phones."
             />
           </div>
         </NavyBand>
@@ -57,7 +57,7 @@ export default function RolesPage() {
 
         <CtaBand
           title="Which role fits you?"
-          body="Sign in for the management and Control Center views, or write to us about a pilot."
+          body="Sign in to see the management and Control Center views, or write to us about a pilot."
         />
       </main>
       <SiteFooter />

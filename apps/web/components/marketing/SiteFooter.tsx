@@ -26,7 +26,7 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-2 text-sm text-white/60">
-            Real Estate, Auto, and Labor, under one roof.
+            Real Estate, Auto, and Labor — three services, one name.
           </p>
         </div>
         <nav aria-label="Footer">

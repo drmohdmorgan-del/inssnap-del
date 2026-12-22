@@ -42,7 +42,7 @@ export default function HowItWorksPage() {
               dark
               eyebrow="How it works"
               title="From management sign-up to lease"
-              intro="Management keeps the leads and the prospects. INSSNAPP moves each showing from one step to the next and does not allow a step to be skipped."
+              intro="The leads and prospects stay with management. INSSNAPP simply moves each showing along, step by step, and refuses to skip one."
             />
           </div>
         </NavyBand>
@@ -66,7 +66,7 @@ export default function HowItWorksPage() {
           </ol>
 
           <p className="mt-10 text-center text-sm text-brand-navy-light">
-            Every showing sits in one state at a time. The portals and the app request that it move forward. The engine checks the rules, then approves or refuses.
+            A showing is always in exactly one state. When a portal or the app asks to move it forward, the engine checks the rules first — then it approves, or it refuses.
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             {ENGINE_STATES.map((state) => (
@@ -82,7 +82,7 @@ export default function HowItWorksPage() {
 
         <CtaBand
           title="See the workflow for yourself"
-          body="Sign in to look around the management and Control Center views. Or contact us if a pilot would suit your buildings."
+          body="Sign in and look around the management and Control Center views, or write to us if a pilot might suit your buildings."
         />
       </main>
       <SiteFooter />

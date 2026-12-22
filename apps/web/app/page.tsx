@@ -7,7 +7,7 @@ import { CtaBand, NavyBand } from "../components/marketing/marketing-ui";
 export const metadata: Metadata = {
   title: "INSSNAPP — Real Estate · Auto · Labor",
   description:
-    "INSSNAPP brings together three services that are still being built and piloted: showing coordination for occupied rental units, an operating system for limo companies, and job matching for labor and local services.",
+    "Three services sit under the INSSNAPP name, and all three are still being built and piloted: showings for occupied rental units, software for limo companies, and matching for labor and local services.",
 };
 
 const SERVICES = [
@@ -16,7 +16,7 @@ const SERVICES = [
     badge: "In development",
     title: "INSSNAPP Real Estate",
     detail:
-      "Resident-Powered Leasing Infrastructure (The Missing Tile™) coordinates showings of occupied rental units. A resident marks the unit Available NOW when a tour is acceptable, a prospect asks to see it, and a broker can be brought in if the building requires one. The visit and its outcome are recorded, while property management remains the system of record.",
+      "Resident-Powered Leasing Infrastructure (The Missing Tile™) is how showings work in a home someone still lives in. The resident marks the unit Available NOW when a tour is acceptable; a prospect asks to see it; a broker joins only if the building requires one. The visit and how it ended are recorded, and property management stays the system of record.",
     links: [
       { href: "/how-it-works", label: "How it works" },
       { href: "/roles", label: "Roles" },
@@ -30,7 +30,7 @@ const SERVICES = [
     badge: "In pilot testing",
     title: "INSSNAPP Auto",
     detail:
-      "An operating system built for limo and black-car companies, covering booking and dispatch, an app for drivers, a page for clients, legal-document checks, and reports. The company keeps its own clients, cars, drivers, pricing, and money.",
+      "Software for limo and black-car companies: bookings and dispatch, an app drivers carry, a page clients book from, legal-document checks, and reports. Clients, cars, drivers, pricing, and money all stay the company's own.",
     links: [
       { href: "https://insnapp-auto-inssnapp.vercel.app", label: "Open Auto" },
       { href: "https://insnapp-auto-inssnapp.vercel.app/signup", label: "Company sign-up" },
@@ -42,7 +42,7 @@ const SERVICES = [
     badge: "In development and pilot testing",
     title: "INSSNAPP Labor",
     detail:
-      "Job matching for labor and local services. A consumer posts a job, verified providers reply, and the work is tracked until it is done.",
+      "Someone posts a job, verified providers answer, and the work is followed until it is finished.",
     links: [
       { href: "https://insnap-job-engine.vercel.app", label: "Open Labor" },
       { href: "https://insnap-job-engine.vercel.app/consumer", label: "Post a job" },
@@ -107,8 +107,8 @@ export default function HomePage() {
         </section>
 
         <CtaBand
-          title="Real Estate, Auto, and Labor, in stages"
-          body="We are building and piloting Real Estate, Auto, and Labor in stages, not all at once. If you would like to talk about a pilot, get in touch."
+          title="Where things stand"
+          body="Real Estate, Auto, and Labor are being built and piloted in stages — not everything at once. Thinking about a pilot? Get in touch."
         />
       </main>
       <SiteFooter />

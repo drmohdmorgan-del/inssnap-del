@@ -30,8 +30,8 @@ export default function ServicesPage() {
             <SectionHeading
               dark
               eyebrow="Services"
-              title="What INSSNAPP covers"
-              intro="INSSNAPP coordinates tours of occupied homes. We are building it now. Management always decides which units are eligible."
+              title="What INSSNAPP does"
+              intro="INSSNAPP coordinates tours of homes people still live in. It is being built now, and management always decides which units are eligible."
             />
           </div>
         </NavyBand>
@@ -49,7 +49,7 @@ export default function ServicesPage() {
 
         <CtaBand
           title="Want to see it work?"
-          body="Sign in to the portal, or write to us about running a pilot."
+          body="Sign in to the portal, or write to us about a pilot of your own."
         />
       </main>
       <SiteFooter />

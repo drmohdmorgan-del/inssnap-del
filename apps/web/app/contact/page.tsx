@@ -31,7 +31,7 @@ export default function ContactPage() {
               dark
               eyebrow="Contact"
               title="Talk to the INSSNAPP team"
-              intro="Thinking about a pilot? Not sure INSSNAPP fits your buildings? Send a note. A person reads it, and a person writes back."
+              intro="Thinking about a pilot, or not sure INSSNAPP fits your buildings? Send a note — a person reads it, and a person writes back."
             />
           </div>
         </NavyBand>
@@ -56,7 +56,7 @@ export default function ContactPage() {
               </Card>
               <Card title="What happens next">
                 <p>
-                  Your note goes straight to the INSSNAPP team. You will not receive an autoresponder. We usually reply within one business day.
+                  Your note lands with the INSSNAPP team, not in an autoresponder queue. Expect a reply within one business day, usually sooner.
                 </p>
               </Card>
             </div>

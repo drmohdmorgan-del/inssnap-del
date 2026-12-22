@@ -27,47 +27,47 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     title: "Management sends eligible units",
     detail:
-      "Management sends the units approved for showing. A unit that is not eligible never appears for a prospect. Management, not INSSNAPP, decides which units qualify.",
+      "It starts with management, who choose which units may be shown. Anything they leave off the list never reaches a prospect — that call stays with them, not with INSSNAPP.",
   },
   {
     title: "Resident Available NOW",
     detail:
-      "The person living in the unit flips a simple switch: Available NOW. Nobody books a tour of their home until the resident confirms that the time works.",
+      "When a tour time suits them, the resident flips one switch: Available NOW. Until they do, nobody books a visit to their home.",
   },
   {
     title: "Prospect request",
     detail:
-      "A prospect asks to see a unit. They never get the resident's phone number or email. The request goes through INSSNAPP and remains there.",
+      "A prospect asks to see the unit, and the request travels through INSSNAPP. The resident's phone number and email are never handed over.",
   },
   {
     title: "Resident accepts",
     detail:
-      "The resident says yes or no. No answer, no showing.",
+      "Yes or no — that is the resident's to say. Silence means the showing does not happen.",
   },
   {
     title: "Broker check (optional)",
     detail:
-      "Some buildings want a broker involved. When they do, the broker is assigned and confirmed before anyone confirms a time.",
+      "Not every building uses a broker. Where one is required, the broker is assigned first; only then is a time confirmed.",
   },
   {
     title: "Confirmed",
     detail:
-      "Once everyone agrees, the unit is held for that time slot. Two tours cannot be scheduled for the same home at the same time.",
+      "With everyone in agreement, that time slot is held for the one tour. A second tour cannot land on top of it.",
   },
   {
     title: "Showing",
     detail:
-      "The tour starts with a check-in. INSSNAPP follows it until the visitor leaves.",
+      "Check-in marks the start. From there INSSNAPP tracks the visit until the visitor is out the door.",
   },
   {
     title: "Completed",
     detail:
-      "When the tour ends, the hold is released. Then the prospect decides what to do next.",
+      "The hold lifts when the tour wraps up, and the next move belongs to the prospect.",
   },
   {
     title: "Apply / Watch / Decline",
     detail:
-      "Apply, keep watching the unit, or pass. The prospect picks one, and leasing sees the answer immediately.",
+      "Apply, keep an eye on the unit, or walk away. Whichever they choose, leasing sees it right away.",
   },
 ];
 
@@ -82,25 +82,25 @@ export const ROLE_CARDS: RoleCard[] = [
   {
     role: "Management",
     platform: "Web",
-    headline: "See every building and unit in one place",
+    headline: "Every building, every unit, on one screen",
     bullets: [
-      "Watch showings as they happen",
+      "Showings as they happen, not after the fact",
       "Keep properties, buildings, and units up to date",
       "Invite residents and see who joined",
       "Check that the PMS feed is connected",
-      "Reports on requests, response times, and participation",
+      "How fast residents respond, and how many take part",
     ],
   },
   {
     role: "Control Center / Super Admin",
     platform: "Web",
-    headline: "The view across the whole platform",
+    headline: "For IEC, the whole platform at once",
     bullets: [
-      "Every organization at a glance",
-      "Follow each showing from request to outcome",
-      "See whether each integration is healthy",
+      "All organizations, side by side",
+      "A showing followed from first request to final outcome",
+      "Whether each integration is actually working",
       "Audit log and security events",
-      "System settings and feature switches",
+      "Settings and feature switches for the platform",
     ],
   },
   {
@@ -109,10 +109,10 @@ export const ROLE_CARDS: RoleCard[] = [
     headline: "It is your home. You set the times.",
     bullets: [
       "One switch: Available NOW, or not",
-      "Your resident and unit status, verified",
-      "Showing requests come to you first",
-      "Accept or decline, then follow the tour live",
-      "Close out the tour and rate how it went",
+      "Your residency and unit, verified once",
+      "Requests reach you before anyone else",
+      "Say yes or no, then watch the tour as it runs",
+      "When it ends, close it out and rate it",
     ],
   },
   {
@@ -120,21 +120,21 @@ export const ROLE_CARDS: RoleCard[] = [
     platform: "Mobile",
     headline: "Looking for a place? Start here.",
     bullets: [
-      "Browse units that can actually be shown",
-      "Ask for a tour in one step",
-      "See where your request stands, live",
-      "After the tour: apply, watch, or pass",
+      "Only units that can really be shown",
+      "One step to ask for a tour",
+      "Your request, tracked while you wait",
+      "Afterward: apply, watch, or pass",
     ],
   },
   {
     role: "Broker",
     platform: "Mobile",
-    headline: "Brought in when the building wants a broker",
+    headline: "Called in only when the building asks",
     bullets: [
-      "Your assigned showings, in one queue",
-      "Take an assignment or turn it down",
-      "Check in and follow the tour live",
-      "Complete and rate after the tour",
+      "Your assignments, gathered in one queue",
+      "Take it, or turn it down",
+      "Check in, then follow the visit",
+      "Close it out and leave a rating",
     ],
   },
 ];
@@ -147,72 +147,72 @@ export type ServiceCard = {
 
 export const SERVICE_CARDS: ServiceCard[] = [
   {
-    title: "Showing-engine coordination",
+    title: "The showing engine",
     detail:
-      "This service keeps the showing process controlled and transparent. Eligibility is checked before a request goes anywhere, and no step can be skipped.",
+      "Underneath everything sits the engine. It checks eligibility before a request moves, and it will not let anyone skip a step.",
     bullets: [
-      "A unit is held during its time slot, so it cannot be double-booked.",
-      "Safe to retry. Tapping twice does not create two bookings.",
-      "Each role may perform only the actions its permissions allow.",
-      "Every important step is written to an audit log that cannot be edited",
+      "A held time slot cannot be booked twice.",
+      "Tap twice by mistake and you still get one booking, not two.",
+      "People can do only what their role allows — nothing more.",
+      "Important steps land in an audit log nobody can rewrite",
     ],
   },
   {
-    title: "Management web portal",
+    title: "For management, on the web",
     detail:
-      "Where property teams run the day-to-day, on a desktop.",
+      "Property teams do their daily work here, from a desk.",
     bullets: [
-      "A dashboard that shows tours as they happen",
-      "Properties, units, and who is eligible",
-      "Resident sign-ups and participation",
-      "Simple reports, plus PMS connection status",
+      "Tours on a dashboard, as they happen",
+      "Which properties and units are eligible, and which are not",
+      "Who signed up, and who is taking part",
+      "Plain reports, and whether the PMS feed is connected",
     ],
   },
   {
-    title: "Resident mobile experience",
+    title: "For the resident, on their phone",
     detail:
-      "Built for the person who lives there. One screen handles the task.",
+      "Made for the person who actually lives there.",
     bullets: [
       "The Available NOW switch",
-      "Requests land in one inbox",
-      "Accept or decline with one tap",
-      "Live status, close-out, and rating",
+      "Every request in one inbox",
+      "One tap to accept, one to decline",
+      "Status while it runs, then close-out and a rating",
     ],
   },
   {
-    title: "Prospect mobile experience",
+    title: "For the prospect, on their phone",
     detail:
-      "For the person hoping to move in. It also works on one screen.",
+      "For whoever hopes to move in next.",
     bullets: [
-      "Find eligible units and read the details",
-      "Request a tour without ever seeing the resident's contact details",
-      "Follow your request and your tour, live",
-      "Finish with apply, watch, or decline",
+      "Eligible units, with the details that matter",
+      "Ask for a tour without ever seeing how to reach the resident",
+      "Follow the request, then the tour itself",
+      "End with a decision: apply, watch, or decline",
     ],
   },
   {
-    title: "Broker mobile experience",
+    title: "For the broker, when one is involved",
     detail:
-      "For brokers, when a building brings one in.",
+      "Some buildings bring a broker in. This is their view.",
     bullets: [
-      "Assigned showings in one queue",
-      "Accept or decline each assignment",
-      "Check in when the tour starts",
-      "Close out and rate the tour",
+      "Assignments waiting in a single queue",
+      "Accept an assignment, or pass on it",
+      "Check in as the tour begins",
+      "Close out afterward and rate it",
     ],
   },
   {
     title: "Control Center",
     detail:
-      "The Super Admin side. This is where IEC runs the platform itself.",
+      "IEC runs the platform from here — the Super Admin side.",
     bullets: [
-      "Every organization at a glance",
-      "Showing workflow and engine health",
-      "Integration status",
-      "Audit log and security events",
+      "Every organization IEC serves",
+      "How showings are moving, and whether the engine is healthy",
+      "The state of each integration",
+      "Security events, next to the audit log",
     ],
   },
 ];
 
 export const MOBILE_NOTE =
-  "Residents, prospects, and brokers each get their own view in the same app. It runs on iOS and Android, and each job fits on one screen.";
+  "One app, three different views — resident, prospect, broker — on iOS and Android alike.";
