@@ -26,6 +26,7 @@ import type {
   ResidentEnrollment,
   SessionUser,
   Showing,
+  ShowingLocationView,
   ShowingOutcome,
   Unit,
 } from "./types";
@@ -303,6 +304,43 @@ export class InssnappClient {
 
   recordOutcome(showingId: string, outcome: ShowingOutcome): Promise<{ showing: Showing }> {
     return this.transition(showingId, "outcome", { outcome });
+  }
+
+  // ---- Live location (consent-only, showing window only) -------------------
+
+  /** Who the caller may see on this showing, with route and labeled ETA. */
+  showingLocation(showingId: string): Promise<ShowingLocationView> {
+    return this.get<ShowingLocationView>(
+      `/api/showings/${encodeURIComponent(showingId)}/location`,
+    );
+  }
+
+  /** Records explicit consent to share a location for this showing. */
+  consentLocation(showingId: string): Promise<{ ok: boolean; consentedAt: string }> {
+    return this.post(`/api/showings/${encodeURIComponent(showingId)}/location`, {
+      consent: true,
+    });
+  }
+
+  /** Sends the latest foreground position. Requires consent first. */
+  sendLocation(
+    showingId: string,
+    latitude: number,
+    longitude: number,
+    accuracyM: number | null,
+  ): Promise<{ ok: boolean; updatedAt: string }> {
+    return this.post(`/api/showings/${encodeURIComponent(showingId)}/location`, {
+      latitude,
+      longitude,
+      accuracyM,
+    });
+  }
+
+  /** Revokes consent and deletes the stored position at once. */
+  async stopLocation(showingId: string): Promise<{ ok: boolean }> {
+    return this.request(`/api/showings/${encodeURIComponent(showingId)}/location`, {
+      method: "DELETE",
+    });
   }
 
   rateShowing(showingId: string, stars: number, comment?: string): Promise<{ rating: Rating }> {

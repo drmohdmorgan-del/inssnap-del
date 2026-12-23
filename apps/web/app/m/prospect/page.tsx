@@ -17,6 +17,7 @@ import {
   type ProspectAction,
 } from "../_components/flows";
 import type { SessionUser, Showing, ShowingOutcome, Unit } from "../_components/types";
+import { ShowingLocationPanel } from "../../../components/ShowingLocationPanel";
 import {
   EmptyView,
   ErrorView,
@@ -152,6 +153,9 @@ export default function MobileProspectPage() {
               <p className="text-sm text-slate-500">
                 We’ll update this as the resident and office respond.
               </p>
+              {(s.state === "CONFIRMED" || s.state === "IN_PROGRESS") && (
+                <ShowingLocationPanel showingId={s.id} />
+              )}
             </ShowingCard>
           ))}
           {completed.map((s) => (

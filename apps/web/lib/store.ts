@@ -1,5 +1,8 @@
 import type { Showing, ShowingEvent, ShowingState } from "@inssnapp/engine";
 import { DEMO_TOTP_SECRET } from "./demo";
+import type { LocationRole, LocationShare } from "./live-location";
+
+export type { LocationShare };
 
 /**
  * In-memory data store implementing the engine's persistence boundary.
@@ -331,6 +334,8 @@ interface StoreData {
   /** Recorded legal approvals for production screening (TASK-009). */
   screeningLegalApprovals: ScreeningLegalApproval[];
   showings: Map<string, Showing>;
+  /** Consent-only live location shares, keyed "showingId:userId" (2026-12-23). */
+  locationShares: Map<string, LocationShare>;
   events: ShowingEvent[];
   ratings: ShowingRating[];
   /** Showing ids that already received a reminder (TASK-010 cron). */
@@ -421,6 +426,7 @@ function seed(): StoreData {
     screeningReports: [],
     screeningLegalApprovals: [],
     showings: new Map(),
+    locationShares: new Map(),
     events: [],
     ratings: [],
     reminderSends: new Set(),
@@ -487,6 +493,7 @@ function seedProduction(): StoreData {
     screeningReports: [],
     screeningLegalApprovals: [],
     showings: new Map(),
+    locationShares: new Map(),
     events: [],
     ratings: [],
     reminderSends: new Set(),
@@ -1459,6 +1466,57 @@ export const store = {
       for (const [hash, s] of db.sessions) {
         if (s.userId === userId) db.sessions.delete(hash);
       }
+    },
+  },
+
+  /**
+   * Consent-only live location shares (2026-12-23). One row per person
+   * per showing, latest position only — no history is kept. Only the
+   * broker and the prospect on the showing can hold a row; the route
+   * layer enforces that, and this store refuses any other role.
+   */
+  locationShares: {
+    consent(input: {
+      showingId: string;
+      organizationId: string;
+      userId: string;
+      role: LocationRole;
+    }): LocationShare {
+      const key = `${input.showingId}:${input.userId}`;
+      const existing = db.locationShares.get(key);
+      if (existing) return existing;
+      const now = new Date().toISOString();
+      const row: LocationShare = {
+        ...input,
+        latitude: null,
+        longitude: null,
+        accuracyM: null,
+        consentedAt: now,
+        updatedAt: now,
+      };
+      db.locationShares.set(key, row);
+      return row;
+    },
+    setPosition(
+      showingId: string,
+      userId: string,
+      latitude: number,
+      longitude: number,
+      accuracyM: number | null,
+    ): LocationShare | null {
+      const row = db.locationShares.get(`${showingId}:${userId}`);
+      if (!row) return null;
+      row.latitude = latitude;
+      row.longitude = longitude;
+      row.accuracyM = accuracyM;
+      row.updatedAt = new Date().toISOString();
+      return row;
+    },
+    byShowing(showingId: string): LocationShare[] {
+      return [...db.locationShares.values()].filter((r) => r.showingId === showingId);
+    },
+    remove(showingId: string, userId: string): void {
+      db.locationShares.delete(`${showingId}:${userId}`);
     },
   },
 

@@ -509,3 +509,23 @@ CREATE TABLE IF NOT EXISTS passkey_credentials (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS passkey_credentials_user_idx ON passkey_credentials (user_id);
+
+-- Consent-only live location for showings (2026-12-23). One row per
+-- person per showing, latest position only, no history. The role check
+-- makes a resident row impossible at the database level: residents are
+-- never tracked. Consent is the row itself — revoking deletes it, and
+-- rows are only read while the showing is CONFIRMED or IN_PROGRESS.
+CREATE TABLE IF NOT EXISTS showing_location_shares (
+  showing_id UUID NOT NULL REFERENCES showings(id) ON DELETE CASCADE,
+  organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  role TEXT NOT NULL CHECK (role IN ('broker', 'prospect')),
+  latitude DOUBLE PRECISION,
+  longitude DOUBLE PRECISION,
+  accuracy_m DOUBLE PRECISION,
+  consented_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (showing_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS showing_location_shares_org_idx
+  ON showing_location_shares (organization_id);

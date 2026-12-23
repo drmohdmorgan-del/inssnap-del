@@ -335,3 +335,59 @@ describe("InssnappClient profile cards (Ready + broker)", () => {
     });
   });
 });
+
+describe("InssnappClient live location", () => {
+  it("consents, sends a position, reads participants, and stops", async () => {
+    const calls: { url: string; init?: RequestInit }[] = [];
+    const f = stubFetch((url, init) => {
+      calls.push({ url, init });
+      if (init?.method === "GET") {
+        return stubResponse({
+          body: {
+            showingId: "sh_1",
+            state: "CONFIRMED",
+            windowOpen: true,
+            property: { id: "prop_1", name: "The Alder", latitude: 47.6062, longitude: -122.3321 },
+            participants: [
+              {
+                showingId: "sh_1",
+                userId: "u_broker",
+                role: "broker",
+                name: "Casey Kim",
+                latitude: 47.62,
+                longitude: -122.34,
+                accuracyM: 8,
+                updatedAt: "2026-12-23T13:00:00.000Z",
+                ageSeconds: 4,
+                stale: false,
+                eta: { minutes: 7, distanceKm: 2.1, source: "estimate", route: null },
+              },
+            ],
+          },
+        });
+      }
+      return stubResponse({ body: { ok: true, consentedAt: "2026-12-23T13:00:00.000Z", updatedAt: "2026-12-23T13:00:05.000Z" } });
+    });
+    const client = new InssnappClient({ baseUrl: "http://api:3000", fetchImpl: f });
+
+    await client.consentLocation("sh_1");
+    expect(calls[0].url).toBe("http://api:3000/api/showings/sh_1/location");
+    expect(JSON.parse(calls[0].init?.body as string)).toEqual({ consent: true });
+
+    await client.sendLocation("sh_1", 47.62, -122.34, 8);
+    expect(JSON.parse(calls[1].init?.body as string)).toEqual({
+      latitude: 47.62,
+      longitude: -122.34,
+      accuracyM: 8,
+    });
+
+    const view = await client.showingLocation("sh_1");
+    expect(view.windowOpen).toBe(true);
+    expect(view.participants).toHaveLength(1);
+    expect(view.participants[0].eta?.source).toBe("estimate");
+    expect(view.participants[0].role).not.toBe("resident");
+
+    await client.stopLocation("sh_1");
+    expect(calls[3].init?.method).toBe("DELETE");
+  });
+});

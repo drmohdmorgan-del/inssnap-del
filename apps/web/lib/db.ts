@@ -18,6 +18,8 @@ import {
 } from "./store";
 
 export type { SecurityEvent, NdaSigningRecord };
+import type { LocationRole, LocationShare } from "./live-location";
+export type { LocationShare };
 
 // ---- Typed rows returned by the unified data layer (TASK-007) --------------
 // Postgres rows are mapped onto these shapes; the in-memory seed returns
@@ -1286,6 +1288,81 @@ export const db = {
         [cutoffIso],
       );
       return res.rows;
+    },
+  },
+
+  /**
+   * Consent-only live location shares (2026-12-23). Latest position
+   * only, one row per person per showing. The schema refuses any role
+   * other than broker or prospect, so a resident can never be tracked.
+   */
+  locationShares: {
+    async consent(input: {
+      showingId: string;
+      organizationId: string;
+      userId: string;
+      role: LocationRole;
+    }): Promise<LocationShare> {
+      if (!usingPostgres) return mem.locationShares.consent(input);
+      const pool = await getPool();
+      const res = await pool.query(
+        `INSERT INTO showing_location_shares (showing_id, organization_id, user_id, role)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (showing_id, user_id) DO UPDATE SET role = EXCLUDED.role
+         RETURNING showing_id AS "showingId", organization_id AS "organizationId",
+                   user_id AS "userId", role, latitude, longitude,
+                   accuracy_m AS "accuracyM", consented_at AS "consentedAt",
+                   updated_at AS "updatedAt"`,
+        [input.showingId, input.organizationId, input.userId, input.role],
+      );
+      return res.rows[0];
+    },
+
+    async setPosition(
+      showingId: string,
+      userId: string,
+      latitude: number,
+      longitude: number,
+      accuracyM: number | null,
+    ): Promise<LocationShare | null> {
+      if (!usingPostgres) {
+        return mem.locationShares.setPosition(showingId, userId, latitude, longitude, accuracyM);
+      }
+      const pool = await getPool();
+      const res = await pool.query(
+        `UPDATE showing_location_shares
+         SET latitude = $3, longitude = $4, accuracy_m = $5, updated_at = now()
+         WHERE showing_id = $1 AND user_id = $2
+         RETURNING showing_id AS "showingId", organization_id AS "organizationId",
+                   user_id AS "userId", role, latitude, longitude,
+                   accuracy_m AS "accuracyM", consented_at AS "consentedAt",
+                   updated_at AS "updatedAt"`,
+        [showingId, userId, latitude, longitude, accuracyM],
+      );
+      return res.rows[0] ?? null;
+    },
+
+    async byShowing(showingId: string): Promise<LocationShare[]> {
+      if (!usingPostgres) return mem.locationShares.byShowing(showingId);
+      const pool = await getPool();
+      const res = await pool.query(
+        `SELECT showing_id AS "showingId", organization_id AS "organizationId",
+                user_id AS "userId", role, latitude, longitude,
+                accuracy_m AS "accuracyM", consented_at AS "consentedAt",
+                updated_at AS "updatedAt"
+         FROM showing_location_shares WHERE showing_id = $1`,
+        [showingId],
+      );
+      return res.rows;
+    },
+
+    async remove(showingId: string, userId: string): Promise<void> {
+      if (!usingPostgres) return mem.locationShares.remove(showingId, userId);
+      const pool = await getPool();
+      await pool.query(
+        `DELETE FROM showing_location_shares WHERE showing_id = $1 AND user_id = $2`,
+        [showingId, userId],
+      );
     },
   },
 

@@ -36,6 +36,7 @@ import {
   useUnits,
   type ScreenProps,
 } from "./shared";
+import { ShowingLocationCard } from "./ShowingLocation";
 
 export interface RoleTabsProps extends ScreenProps {
   initialTab?: string;
@@ -96,6 +97,9 @@ function QueueTab(shared: BrokerShared) {
         ) : (
           queue.map((s) => (
             <ShowingCard key={s.id} showing={s} unitLabel={unitLabels[s.unitId]}>
+              {s.state === "CONFIRMED" || s.state === "IN_PROGRESS" ? (
+                <ShowingLocationCard client={client} showingId={s.id} />
+              ) : null}
               {brokerActions(s.state).map((a) => {
                 if (a === "rate") {
                   return (

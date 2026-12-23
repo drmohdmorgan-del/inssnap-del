@@ -40,6 +40,7 @@ import {
   useShowings,
   type ScreenProps,
 } from "./shared";
+import { ShowingLocationCard } from "./ShowingLocation";
 
 export interface RoleTabsProps extends ScreenProps {
   initialTab?: string;
@@ -134,7 +135,7 @@ function DiscoverTab(shared: ProspectShared) {
 }
 
 function MyRequestsTab(shared: ProspectShared) {
-  const { showings, user, units, busy, refreshing, onRefresh, submitOutcome } = shared;
+  const { client, showings, user, units, busy, refreshing, onRefresh, submitOutcome } = shared;
   const active = prospectActiveRequests(showings, user.userId);
   const completed = showings.filter(
     (s) => s.prospectUserId === user.userId && s.state === "COMPLETED",
@@ -155,6 +156,9 @@ function MyRequestsTab(shared: ProspectShared) {
             {active.map((s) => (
               <ShowingCard key={s.id} showing={s} unitLabel={labelsByUnit[s.unitId]}>
                 <Muted>We’ll update this as the resident and office respond.</Muted>
+                {s.state === "CONFIRMED" || s.state === "IN_PROGRESS" ? (
+                  <ShowingLocationCard client={client} showingId={s.id} />
+                ) : null}
               </ShowingCard>
             ))}
             {completed.map((s) => (

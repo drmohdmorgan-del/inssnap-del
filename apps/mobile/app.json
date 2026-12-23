@@ -5,7 +5,11 @@
         "backgroundColor": "#0a0a2e",
         "foregroundImage": "./assets/adaptive-icon.png"
       },
-      "package": "com.inssnapp.mobile"
+      "package": "com.inssnapp.mobile",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
     "extra": {
       "apiUrl": null
@@ -18,7 +22,14 @@
     "name": "INSSNAPP",
     "orientation": "portrait",
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "INSSNAPP uses your location only while you share it during a confirmed showing, and only with your consent.",
+          "locationWhenInUsePermission": "INSSNAPP uses your location only while you share it during a confirmed showing, and only with your consent."
+        }
+      ]
     ],
     "slug": "inssnapp",
     "splash": {

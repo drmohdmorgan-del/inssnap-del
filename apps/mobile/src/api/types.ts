@@ -150,3 +150,37 @@ export interface BrokerLicenseInfo {
   licenseReviewNote: string | null;
   registry: { authority: string; lookupUrl: string | null } | null;
 }
+
+/** One consenting participant on a showing (GET /api/showings/[id]/location). */
+export interface LocationParticipant {
+  showingId: string;
+  userId: string;
+  role: "broker" | "prospect";
+  name: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  accuracyM: number | null;
+  updatedAt: string;
+  ageSeconds: number;
+  /** True when the position is older than 120 seconds or not sent yet. */
+  stale: boolean;
+  eta: {
+    minutes: number;
+    distanceKm: number;
+    source: "osrm" | "estimate";
+    route: Array<[number, number]> | null;
+  } | null;
+}
+
+export interface ShowingLocationView {
+  showingId: string;
+  state: ShowingState;
+  windowOpen: boolean;
+  property: {
+    id: string;
+    name: string;
+    latitude: number | null;
+    longitude: number | null;
+  } | null;
+  participants: LocationParticipant[];
+}

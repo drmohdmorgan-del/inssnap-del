@@ -44,6 +44,16 @@ export function SiteFooter() {
                 Sign in
               </a>
             </li>
+            <li>
+              <a href="/legal/privacy" className="text-sm text-white/60 hover:text-white">
+                Privacy
+              </a>
+            </li>
+            <li>
+              <a href="/legal/terms" className="text-sm text-white/60 hover:text-white">
+                Terms
+              </a>
+            </li>
           </ul>
         </nav>
         <div>

@@ -15,6 +15,7 @@ import {
   type BrokerAction,
 } from "../_components/flows";
 import type { SessionUser, Showing } from "../_components/types";
+import { ShowingLocationPanel } from "../../../components/ShowingLocationPanel";
 import {
   EmptyView,
   ErrorView,
@@ -379,6 +380,9 @@ export default function MobileBrokerPage() {
       ) : (
         queue.map((s) => (
           <ShowingCard key={s.id} showing={s} unitLabel={units[s.unitId] ?? "—"}>
+            {(s.state === "CONFIRMED" || s.state === "IN_PROGRESS") && (
+              <ShowingLocationPanel showingId={s.id} />
+            )}
             <div className="flex flex-col gap-2">
               {brokerActions(s.state).map((a) =>
                 a === "rate" ? (
